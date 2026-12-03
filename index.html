@@ -3,26 +3,65 @@ layout: default
 title: 所有聚會
 tab: home
 ---
-{%- comment -%} 共同入口：依日期列出每一次家庭聚會，每次聚會都有自己的網頁（_gatherings/ → /gatherings/<檔名>/）。 {%- endcomment -%}
-<section class="intro">
-  <h1>家庭聚會</h1>
-  <p class="lead">每一次聚會都有自己的頁面：菜單、做法、準備時程和購物清單。</p>
-</section>
+{%- comment -%}
+  入口網站：顯示每一次家庭聚會的入口。每次聚會都有自己的網頁（_gatherings/ → /gatherings/<檔名>/）。
+  「下一次聚會」與「即將到來／過去的聚會」由 assets/app.js 依瀏覽者當天日期分組。
+{%- endcomment -%}
 {%- assign gs = site.gatherings | sort: "date" | reverse %}
-<div class="g-grid">
-{%- for g in gs %}
-  {%- assign first = g.menu | first %}{% assign fr = site.recipes | where_exp: "x", "x.slug == first" | first %}
-  <a class="g-card" href="{{ g.url | relative_url }}">
-    <span class="g-cover">
-    {%- for slug in g.menu limit: 3 %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{% include dish-img.html recipe=r class="" %}{% endif %}{% endfor %}
-    </span>
-    <span class="g-body">
-      {% if g.occasion and g.occasion != "" %}<span class="tag">{{ g.occasion }}</span>{% endif %}
-      <b class="g-title">{{ g.title }}</b>
-      <span class="sub">📅 {{ g.date | date: "%Y/%m/%d" }}　👥 {{ g.guests }} 人　🍽️ {{ g.menu | size }} 道{% if g.location and g.location != "" %}　📍 {{ g.location }}{% endif %}</span>
-    </span>
+{%- assign photos = site.recipes | where_exp: "r", "r.image and r.image != ''" %}
+
+<section class="portal-hero">
+  <div class="mosaic" aria-hidden="true">
+  {%- for r in photos limit: 6 %}<img src="{{ r.image | relative_url }}" alt="" loading="eager">{% endfor %}
+  </div>
+  <div class="hero-text">
+    <p class="eyebrow">Plato 家</p>
+    <h1>家庭聚會</h1>
+    <p>每一次相聚的菜單、做法與採買，都記在這裡。</p>
+    <ul class="stats">
+      <li><b>{{ site.gatherings | size }}</b><span>次聚會</span></li>
+      <li><b>{{ site.recipes | size }}</b><span>道食譜</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="next" class="next" hidden>
+  <h2>下一次聚會</h2>
+  <div class="next-slot"></div>
+</section>
+
+<section id="upcoming" hidden>
+  <h2>即將到來</h2>
+  <div class="g-grid"></div>
+</section>
+
+<section id="past">
+  <h2 id="past-title">所有聚會</h2>
+  <div class="g-grid" id="all-gatherings">
+  {%- for g in gs %}
+    <a class="g-card" href="{{ g.url | relative_url }}" data-date="{{ g.date | date: '%Y-%m-%d' }}">
+      <span class="g-cover">
+      {%- for slug in g.menu limit: 3 %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{% include dish-img.html recipe=r class="" %}{% endif %}{% endfor %}
+        <span class="g-date"><b>{{ g.date | date: "%-m/%-d" }}</b><small>{{ g.date | date: "%Y" }}</small></span>
+        <span class="g-countdown" hidden></span>
+      </span>
+      <span class="g-body">
+        {% if g.occasion and g.occasion != "" %}<span class="tag">{{ g.occasion }}</span>{% endif %}
+        <b class="g-title">{{ g.title }}</b>
+        <span class="sub">👥 {{ g.guests }} 人　🍽️ {{ g.menu | size }} 道{% if g.location and g.location != "" %}　📍 {{ g.location }}{% endif %}</span>
+        <span class="g-dishes">{% for slug in g.menu limit: 5 %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{{ r.title }}{% unless forloop.last %}・{% endunless %}{% endif %}{% endfor %}{% if g.menu.size > 5 %}…{% endif %}</span>
+        <span class="g-go">進入聚會頁 →</span>
+      </span>
+    </a>
+  {%- else %}
+    <p>還沒有聚會紀錄。</p>
+  {%- endfor %}
+  </div>
+</section>
+
+<section class="quick">
+  <a class="quick-card" href="{{ '/recipes/' | relative_url }}">
+    <span class="q-photos">{% for r in photos limit: 3 offset: 6 %}<img src="{{ r.image | relative_url }}" alt="" loading="lazy">{% endfor %}</span>
+    <span><b>瀏覽所有食譜</b><small>{{ site.recipes | size }} 道菜的做法與購買建議</small></span>
   </a>
-{%- else %}
-  <p>還沒有聚會紀錄。</p>
-{%- endfor %}
-</div>
+</section>
