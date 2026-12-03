@@ -1,0 +1,53 @@
+---
+layout: default
+---
+<p class="crumb"><a href="{{ '/' | relative_url }}">← 所有聚會</a></p>
+<h1>{{ page.title }}</h1>
+<ul class="meta">
+  <li>📅 {{ page.date | date: "%Y/%m/%d" }}</li>
+  {% if page.guests %}<li>👥 {{ page.guests }} 人</li>{% endif %}
+  {% if page.occasion %}<li>🎉 {{ page.occasion }}</li>{% endif %}
+  {% if page.location %}<li>📍 {{ page.location }}</li>{% endif %}
+</ul>
+{% if page.notes and page.notes != "" %}<p class="note">{{ page.notes }}</p>{% endif %}
+
+{{ content }}
+
+<h2>菜單</h2>
+<div class="cards">
+{% for slug in page.menu %}
+  {% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}
+  {% if r %}
+  <a class="card" href="{{ r.url | relative_url }}">
+    <span class="tag">{{ r.category }}</span>
+    <strong>{{ r.title }}</strong>
+    <span class="sub">{{ r.time }} · {{ r.servings }} 人份</span>
+  </a>
+  {% else %}
+  <div class="card missing"><strong>{{ slug }}</strong><span class="sub">尚未建立食譜</span></div>
+  {% endif %}
+{% endfor %}
+</div>
+
+{% if page.prep %}
+<h2>準備時程</h2>
+<ol class="timeline">
+{% for p in page.prep %}
+  <li><b>{{ p.when }}</b>　{{ p.task }}</li>
+{% endfor %}
+</ol>
+{% endif %}
+
+<h2>購物清單</h2>
+<p class="sub">依購買地點整理；份量是各食譜原本的人份，請依實際人數調整。</p>
+{% for store in site.data.stores %}
+  {% capture rows %}{% for slug in page.menu %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{% for i in r.ingredients %}{% if i.where == store.id %}<li><label><input type="checkbox"> <b>{{ i.name }}</b> {{ i.amount }} <span class="sub">（{{ r.title }}）</span>{% if i.tip and i.tip != "" %}<br><span class="tip">💡 {{ i.tip }}</span>{% endif %}</label></li>{% endif %}{% endfor %}{% endif %}{% endfor %}{% endcapture %}
+  {% assign trimmed = rows | strip %}
+  {% if trimmed != "" %}
+  <section class="store">
+    <h3>{{ store.name }}</h3>
+    <p class="sub">{{ store.note }}</p>
+    <ul class="shopping">{{ rows }}</ul>
+  </section>
+  {% endif %}
+{% endfor %}

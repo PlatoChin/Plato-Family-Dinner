@@ -1,0 +1,25 @@
+title: Plato 家庭聚會
+description: 每次家庭聚會的菜單、做法與採買建議
+lang: zh-Hant-TW
+baseurl: "/Plato-Family-Dinner"
+url: "https://platochin.github.io"
+
+collections:
+  gatherings:
+    output: true
+    permalink: /gatherings/:name/
+  recipes:
+    output: true
+    permalink: /recipes/:name/
+
+defaults:
+  - scope: { type: gatherings }
+    values: { layout: gathering }
+  - scope: { type: recipes }
+    values: { layout: recipe }
+
+exclude:
+  - CLAUDE.md
+  - README.md
+  - templates/
+  - .claude/

@@ -1,0 +1,44 @@
+---
+layout: default
+---
+<p class="crumb"><a href="{{ '/recipes/' | relative_url }}">← 所有食譜</a></p>
+<h1>{{ page.title }}</h1>
+<ul class="meta">
+  {% if page.category %}<li>🏷️ {{ page.category }}</li>{% endif %}
+  {% if page.servings %}<li>👥 {{ page.servings }} 人份</li>{% endif %}
+  {% if page.time %}<li>⏱️ {{ page.time }}</li>{% endif %}
+  {% if page.difficulty %}<li>📈 {{ page.difficulty }}</li>{% endif %}
+</ul>
+
+<h2>材料與購買建議</h2>
+<table class="ingredients">
+  <thead><tr><th>材料</th><th>份量</th><th>去哪買</th></tr></thead>
+  <tbody>
+  {% for i in page.ingredients %}
+    {% assign store = site.data.stores | where: "id", i.where | first %}
+    <tr>
+      <td><b>{{ i.name }}</b>{% if i.tip and i.tip != "" %}<br><span class="tip">💡 {{ i.tip }}</span>{% endif %}</td>
+      <td>{{ i.amount }}</td>
+      <td>{% if store %}{{ store.name }}{% else %}{{ i.where }}{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>做法</h2>
+<ol class="steps">
+{% for s in page.steps %}<li>{{ s }}</li>{% endfor %}
+</ol>
+
+{% if page.tips %}
+<h2>小技巧</h2>
+<ul>{% for t in page.tips %}<li>{{ t }}</li>{% endfor %}</ul>
+{% endif %}
+
+{{ content }}
+
+{% assign used = "" %}
+<h2>出現在這些聚會</h2>
+<ul>
+{% for g in site.gatherings %}{% if g.menu contains page.slug %}<li><a href="{{ g.url | relative_url }}">{{ g.title }}</a>（{{ g.date | date: "%Y/%m/%d" }}）</li>{% endif %}{% endfor %}
+</ul>

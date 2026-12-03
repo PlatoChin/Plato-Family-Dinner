@@ -1,0 +1,13 @@
+# 購買地點分類，食譜 ingredients 的 where 欄位使用這裡的 id
+- id: market
+  name: 傳統市場
+  note: 肉、雞、海鮮、新鮮蔬菜。早上 7–9 點貨最齊，可請攤商代為切塊處理。
+- id: supermarket
+  name: 超市／量販店
+  note: 包裝食材、冷凍品、乳製品，適合一次大量採買。
+- id: online
+  name: 網購／預訂
+  note: 需提前預訂的整隻雞、年菜、特殊食材。
+- id: pantry
+  name: 家裡常備
+  note: 調味料、米、油，出門前先檢查是否足夠。
