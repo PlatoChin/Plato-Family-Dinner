@@ -14,6 +14,10 @@ tab: home
   <div class="mosaic" aria-hidden="true">
   {%- for r in photos limit: 6 %}<img src="{{ r.image | relative_url }}" alt="" loading="eager">{% endfor %}
   </div>
+  <div class="mascot" aria-hidden="true">
+    <span class="bubble">開飯囉！</span>
+    <img src="{{ '/assets/cute/rice-bowl.svg' | relative_url }}" alt="" width="120" height="120">
+  </div>
   <div class="hero-text">
     <p class="eyebrow">Plato 家</p>
     <h1>家庭聚會</h1>
@@ -26,17 +30,17 @@ tab: home
 </section>
 
 <section id="next" class="next" hidden>
-  <h2>下一次聚會</h2>
+  <h2>🎉 下一次聚會</h2>
   <div class="next-slot"></div>
 </section>
 
 <section id="upcoming" hidden>
-  <h2>即將到來</h2>
+  <h2>📅 即將到來</h2>
   <div class="g-grid"></div>
 </section>
 
 <section id="past">
-  <h2 id="past-title">所有聚會</h2>
+  <h2>📸 <span id="past-title">所有聚會</span></h2>
   <div class="g-grid" id="all-gatherings">
   {%- for g in gs %}
     <a class="g-card" href="{{ g.url | relative_url }}" data-date="{{ g.date | date: '%Y-%m-%d' }}">
@@ -62,6 +66,6 @@ tab: home
 <section class="quick">
   <a class="quick-card" href="{{ '/recipes/' | relative_url }}">
     <span class="q-photos">{% for r in photos limit: 3 offset: 6 %}<img src="{{ r.image | relative_url }}" alt="" loading="lazy">{% endfor %}</span>
-    <span><b>瀏覽所有食譜</b><small>{{ site.recipes | size }} 道菜的做法與購買建議</small></span>
+    <span><b>📖 瀏覽所有食譜</b><small>{{ site.recipes | size }} 道菜的做法與購買建議</small></span>
   </a>
 </section>

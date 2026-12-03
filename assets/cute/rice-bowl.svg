@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="開心的飯碗">
+  <title>開心的飯碗</title>
+  <!-- 蒸氣 -->
+  <path d="M70 38 q-10 -14 0 -26 q10 -12 0 -24" transform="translate(0,20)" fill="none" stroke="#c9d8d0" stroke-width="6" stroke-linecap="round"/>
+  <path d="M100 30 q-10 -14 0 -26 q10 -12 0 -24" transform="translate(0,20)" fill="none" stroke="#c9d8d0" stroke-width="6" stroke-linecap="round"/>
+  <path d="M130 38 q-10 -14 0 -26 q10 -12 0 -24" transform="translate(0,20)" fill="none" stroke="#c9d8d0" stroke-width="6" stroke-linecap="round"/>
+  <!-- 白飯 -->
+  <path d="M30 100 Q32 58 100 56 Q168 58 170 100 Z" fill="#ffffff" stroke="#e7e2d6" stroke-width="3"/>
+  <g fill="#efe9dc"><ellipse cx="70" cy="80" rx="5" ry="3"/><ellipse cx="96" cy="70" rx="5" ry="3"/><ellipse cx="124" cy="78" rx="5" ry="3"/><ellipse cx="108" cy="88" rx="5" ry="3"/><ellipse cx="84" cy="92" rx="5" ry="3"/><ellipse cx="140" cy="92" rx="5" ry="3"/></g>
+  <!-- 碗 -->
+  <path d="M22 98 H178 Q174 168 100 176 Q26 168 22 98 Z" fill="#2f6b55"/>
+  <path d="M22 98 H178 Q177 108 175 116 H25 Q23 108 22 98 Z" fill="#3c8269"/>
+  <rect x="78" y="172" width="44" height="12" rx="6" fill="#24533f"/>
+  <!-- 臉 -->
+  <circle cx="76" cy="134" r="7" fill="#1f2a26"/><circle cx="124" cy="134" r="7" fill="#1f2a26"/>
+  <circle cx="78" cy="131" r="2.2" fill="#fff"/><circle cx="126" cy="131" r="2.2" fill="#fff"/>
+  <path d="M90 146 Q100 156 110 146" fill="none" stroke="#1f2a26" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="60" cy="148" rx="10" ry="6" fill="#f29c9c" opacity="0.8"/><ellipse cx="140" cy="148" rx="10" ry="6" fill="#f29c9c" opacity="0.8"/>
+  <!-- 筷子 -->
+  <rect x="140" y="20" width="8" height="84" rx="4" fill="#c98a4b" transform="rotate(28 144 62)"/>
+  <rect x="154" y="24" width="8" height="84" rx="4" fill="#b5763a" transform="rotate(34 158 66)"/>
+</svg>

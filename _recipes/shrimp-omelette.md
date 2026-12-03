@@ -4,6 +4,9 @@ category: 海鮮
 servings: 10
 time: 20 分鐘
 difficulty: 簡單
+image: "/assets/photos/shrimp-omelette.jpg"
+image_credit: "Wikimedia Commons 參考照片：蝦（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:NCI_steamed_shrimp.jpg"
 ingredients:
   - name: 蝦仁
     amount: 300 g

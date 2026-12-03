@@ -31,7 +31,7 @@ layout: default
 {% if g.notes and g.notes != "" %}<p class="note">{{ g.notes }}</p>{% endif %}
 {% assign body = content | strip %}{% if body != "" %}<div class="body prose">{{ content }}</div>{% endif %}
 
-<h2 id="menu">菜單</h2>
+<h2 id="menu">🍽️ 菜單</h2>
 <div class="dish-grid">
 {%- for slug in g.menu %}
   {%- assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}
@@ -47,7 +47,7 @@ layout: default
 </div>
 
 {%- if g.prep %}
-<h2 id="prep">準備時程</h2>
+<h2 id="prep">⏰ 準備時程</h2>
 <ol class="timeline">
 {%- for p in g.prep %}
   <li><b>{{ p.when }}</b>{{ p.task }}</li>
@@ -55,7 +55,7 @@ layout: default
 </ol>
 {%- endif %}
 
-<h2 id="shopping">購物清單（各食譜原始份量）</h2>
+<h2 id="shopping">🛒 購物清單（各食譜原始份量）</h2>
 <p class="hint">依購買地點整理，可勾選，勾選會記在這台裝置上。{% if body contains "已依" %}調整人數後的實際採買量請看上方說明。{% endif %}</p>
 <div class="stores">
 {%- for store in site.data.stores %}
@@ -71,7 +71,7 @@ layout: default
 {%- endfor %}
 </div>
 
-<h2 id="recipes">每道菜的做法</h2>
+<h2 id="recipes">👩‍🍳 每道菜的做法</h2>
 {%- for slug in g.menu %}
   {%- assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}
   {%- if r %}

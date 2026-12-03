@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="可愛的荷包蛋">
+  <title>可愛的荷包蛋</title>
+  <path d="M20 64 C10 34 46 14 66 24 C90 12 116 38 104 62 C114 90 80 108 60 100 C34 110 6 92 20 64 Z" fill="#ffffff" stroke="#ece6d8" stroke-width="3"/>
+  <circle cx="62" cy="60" r="24" fill="#f7c53f"/>
+  <circle cx="54" cy="56" r="3.5" fill="#1f2a26"/><circle cx="70" cy="56" r="3.5" fill="#1f2a26"/>
+  <path d="M56 66 Q62 72 68 66" fill="none" stroke="#1f2a26" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="47" cy="65" rx="4.5" ry="3" fill="#f29c9c"/><ellipse cx="77" cy="65" rx="4.5" ry="3" fill="#f29c9c"/>
+  <circle cx="52" cy="48" r="4" fill="#fff" opacity="0.7"/>
+</svg>

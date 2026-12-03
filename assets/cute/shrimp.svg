@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="可愛的小蝦">
+  <title>可愛的小蝦</title>
+  <path d="M30 70 A34 34 0 1 1 92 84" fill="none" stroke="#f4895f" stroke-width="26" stroke-linecap="round"/>
+  <path d="M30 70 A34 34 0 1 1 92 84" fill="none" stroke="#ffc6a8" stroke-width="4" stroke-dasharray="6 10" stroke-linecap="round"/>
+  <path d="M90 82 l22 -4 l-8 20 z" fill="#e8673b"/>
+  <circle cx="40" cy="56" r="5" fill="#1f2a26"/><circle cx="41.5" cy="54.5" r="1.6" fill="#fff"/>
+  <ellipse cx="34" cy="68" rx="5" ry="3" fill="#f29c9c"/>
+  <path d="M30 46 q-14 -18 -20 -30 M36 44 q-6 -20 -4 -34" fill="none" stroke="#e8673b" stroke-width="3" stroke-linecap="round"/>
+</svg>

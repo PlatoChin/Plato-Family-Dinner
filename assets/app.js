@@ -31,7 +31,7 @@
   upcoming.sort(function (a, b) { return a._days - b._days; });
   upcoming.forEach(function (c) {
     var b = c.querySelector(".g-countdown");
-    b.textContent = c._days === 0 ? "就是今天！" : "還有 " + c._days + " 天";
+    b.textContent = c._days === 0 ? "🥳 就是今天！" : "⏳ 還有 " + c._days + " 天";
     b.hidden = false;
   });
   var next = upcoming.shift();

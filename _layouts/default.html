@@ -22,6 +22,12 @@
 <main>
 {{ content }}
 </main>
+<div class="cute-strip" aria-hidden="true">
+  <img src="{{ '/assets/cute/shrimp.svg' | relative_url }}" alt="" width="56" height="56">
+  <img src="{{ '/assets/cute/rice-bowl.svg' | relative_url }}" alt="" width="72" height="72">
+  <img src="{{ '/assets/cute/egg.svg' | relative_url }}" alt="" width="56" height="56">
+  <span>吃飽飽，身體好！</span>
+</div>
 <footer><span class="logo" aria-hidden="true">🍲</span> 資料來自 GitHub repo PlatoChin/Plato-Family-Dinner，網站更新時間 {{ site.time | date: "%Y/%m/%d %H:%M" }}。</footer>
 </div>
 <script src="{{ '/assets/app.js' | relative_url }}"></script>

@@ -17,6 +17,7 @@
 | `_gatherings/` | 每次聚會一個檔案，檔名 `YYYY-MM-DD-英文代稱.md` |
 | `_recipes/` | 每道菜一個檔案，檔名 `英文代稱.md`（例如 `braised-pork.md`），不同聚會共用 |
 | `assets/photos/` | 每道菜的照片，檔名同食譜 |
+| `assets/cute/` | 網站的可愛裝飾圖（飯碗吉祥物、小蝦、荷包蛋），只用於裝飾，菜色一律用照片 |
 | `_data/stores.yml` | 購買地點分類（傳統市場、超市、網購…），購物清單依此分組 |
 | `templates/` | 新增聚會、食譜時複製用的範本 |
 | `.claude/skills/` | Claude 技能：規劃聚會、新增食譜、產生購物清單 |
