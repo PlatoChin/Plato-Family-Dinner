@@ -1,5 +1,5 @@
-# Jekyll 只用來把 repo 資料組成一個網頁（site.html），再發佈成 claude.ai 私人頁面。
-# 產生方式：jekyll build，輸出在 _site/site.html。詳見 CLAUDE.md「網站」。
+# GitHub Pages 用 Jekyll 把 repo 資料組成公開網站（index.html + _includes/app.html）。
+# 推送到 main 後自動更新。詳見 CLAUDE.md「網站」。
 title: Plato 家庭聚會
 lang: zh-Hant-TW
 future: true   # 顯示未來日期的聚會（規劃中的聚會）

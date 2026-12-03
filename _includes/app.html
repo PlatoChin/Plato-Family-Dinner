@@ -1,14 +1,3 @@
----
-layout: null
-permalink: /site.html
----
-{%- comment -%}
-  這個檔案把 _gatherings、_recipes、_data/stores.yml 組成單一網頁。
-  執行 jekyll build 後，_site/site.html 就是要發佈到 claude.ai 的頁面。
-  頁面用 #home、#recipes、#g-<聚會檔名>、#r-<食譜檔名> 切換。
-{%- endcomment -%}
-<title>Plato 家庭聚會</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
@@ -261,7 +250,7 @@ footer { color: var(--muted); font-size: 0.85rem; padding-block: 24px; border-to
 {%- endfor %}
 </main>
 
-<footer>資料來自 GitHub repo PlatoChin/Plato-Family-Dinner，更新時間 {{ site.time | date: "%Y/%m/%d %H:%M" }}。</footer>
+<footer>資料來自 GitHub repo PlatoChin/Plato-Family-Dinner，網站更新時間 {{ site.time | date: "%Y/%m/%d %H:%M" }}。</footer>
 </div>
 
 <script>
