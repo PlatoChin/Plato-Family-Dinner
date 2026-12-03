@@ -215,3 +215,40 @@ figure.big .no-photo { aspect-ratio: 16 / 10; border-radius: 16px; }
 @media (max-width: 560px) { .mascot img { width: 76px; height: 76px; } .bubble { font-size: 0.9rem; } .mascot { right: 12px; top: 12px; } }
 .cute-strip { display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding-block: 28px 8px; color: var(--accent); font-family: var(--font-display); font-size: 1.15rem; flex-wrap: wrap; }
 .cute-strip span { width: 100%; text-align: center; }
+
+/* ===== 可愛聚會卡片 ===== */
+:root { --tone0: #fde4d8; --tone1: #dff0e6; --tone2: #fdf0c9; --tone3: #e9e2f6; --tape: #f7b6a8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tone0: #3a2a24; --tone1: #23352d; --tone2: #3a3320; --tone3: #2e2a3a; --tape: #b86f61; } }
+:root[data-theme="dark"] { --tone0: #3a2a24; --tone1: #23352d; --tone2: #3a3320; --tone3: #2e2a3a; --tape: #b86f61; }
+.g-card.cute { position: relative; overflow: visible; border-radius: 20px; border: 3px solid var(--surface); }
+.g-card.cute .g-cover { border-radius: 17px 17px 0 0; overflow: hidden; }
+.g-card.cute.tone-0 { background: var(--tone0); }
+.g-card.cute.tone-1 { background: var(--tone1); }
+.g-card.cute.tone-2 { background: var(--tone2); }
+.g-card.cute.tone-3 { background: var(--tone3); }
+.g-card.cute:hover { transform: translateY(-4px) rotate(-0.6deg); }
+.tape { position: absolute; z-index: 3; top: -12px; left: 50%; width: 96px; height: 24px; margin-left: -48px; transform: rotate(-4deg); border-radius: 3px; opacity: 0.9;
+  background: repeating-linear-gradient(45deg, var(--tape) 0 8px, #fff6ef 8px 16px); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+.tone-1 .tape { --tape: #9fd3b8; } .tone-2 .tape { --tape: #f5cf6b; } .tone-3 .tape { --tape: #c4b3ea; }
+.sticker { position: absolute; z-index: 3; right: 14px; margin-top: -26px; width: 52px; height: 52px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; font-size: 1.7rem; box-shadow: var(--shadow); border: 3px dashed var(--line); }
+.g-card.cute .g-cover { position: relative; }
+.g-card.cute .sticker { top: auto; }
+.g-card.cute .g-body { padding-top: 18px; }
+.g-card.cute .g-go { display: inline-block; align-self: flex-start; background: var(--paper); border-radius: 999px; padding: 2px 14px; }
+
+/* 聚會入口頁 */
+.entry-hero { position: relative; display: flex; align-items: center; gap: 20px; background: var(--tone2); border-radius: 26px; padding: 26px; border: 3px dashed #f0c45a; overflow: hidden; }
+.entry-hero h1 { margin: 0; }
+.entry-hero .lead { margin: 6px 0 0; color: var(--ink); }
+.entry-kicker { margin: 0; color: var(--warm); letter-spacing: 0.2em; font-weight: 700; font-size: 0.9rem; }
+.entry-mascot { width: 120px; height: 120px; flex: none; }
+.entry-deco { position: absolute; width: 56px; height: 56px; opacity: 0.9; }
+.entry-deco.d1 { right: 18px; top: 12px; transform: rotate(12deg); }
+.entry-deco.d2 { right: 70px; bottom: 10px; transform: rotate(-10deg); }
+@media (prefers-reduced-motion: no-preference) { .entry-mascot { animation: bob 3s ease-in-out infinite; } }
+@media (max-width: 560px) { .entry-hero { flex-direction: column; text-align: center; padding: 22px 18px 60px; } .entry-mascot { width: 90px; height: 90px; } .entry-deco.d1 { top: 8px; right: 8px; width: 44px; height: 44px; } .entry-deco.d2 { right: auto; left: 12px; bottom: 8px; width: 44px; height: 44px; } }
+h2.year::before { display: none; }
+.year-badge { background: var(--accent); color: var(--paper); border-radius: 12px; padding: 0 12px; font-variant-numeric: tabular-nums; }
+.g-grid { padding-top: 14px; row-gap: 30px; }
+.q-emoji { width: 64px; height: 64px; display: grid; place-items: center; font-size: 2rem; background: var(--tone0); border-radius: 50%; flex: none; }
+.quick { display: grid; gap: 14px; }

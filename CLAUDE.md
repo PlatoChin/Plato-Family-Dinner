@@ -74,6 +74,7 @@ tips:
 
 - 共同入口（首頁）：https://platochin.github.io/Plato-Family-Dinner/ ，依日期列出每一次聚會。
 - **每次聚會都有自己的獨立網頁**：`/gatherings/<聚會檔名>/`，例如 https://platochin.github.io/Plato-Family-Dinner/gatherings/2026-12-05-saturday-dinner/ 。頁面裡有菜單（每道菜可展開看材料與做法）、準備時程、可勾選的購物清單。
+- **聚會入口**：https://platochin.github.io/Plato-Family-Dinner/gatherings/ （`gatherings.html`），依年份列出每一次聚會的可愛卡片（`_includes/gathering-card.html`，粉彩底色、紙膠帶、場合貼紙；貼紙對應在 `_data/occasions.yml`）。
 - 每道菜也有獨立網頁：`/recipes/<食譜檔名>/`；所有食譜：`/recipes/`。
 - 版型檔：`_layouts/default.html`（共同外框）、`_layouts/gathering.html`（聚會頁）、`_layouts/recipe.html`（食譜頁）、`_includes/recipe-body.html`（材料與做法）、`index.html`（首頁）、`recipes.html`、`assets/style.css`、`assets/app.js`。
 - **菜色照片**：Plato 要求**只用照片、不用插圖**。照片放 `assets/photos/<食譜檔名>.jpg`，食譜設 `image: "/assets/photos/<檔名>.jpg"`；參考照片要附 `image_credit` 和 `image_page`（來源頁，顯示作者與授權）。沒有照片時網站顯示「照片待補」。網站是公開的，只能用自己拍的或授權允許的照片。

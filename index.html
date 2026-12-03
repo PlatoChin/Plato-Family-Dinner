@@ -43,20 +43,7 @@ tab: home
   <h2>📸 <span id="past-title">所有聚會</span></h2>
   <div class="g-grid" id="all-gatherings">
   {%- for g in gs %}
-    <a class="g-card" href="{{ g.url | relative_url }}" data-date="{{ g.date | date: '%Y-%m-%d' }}">
-      <span class="g-cover">
-      {%- for slug in g.menu limit: 3 %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{% include dish-img.html recipe=r class="" %}{% endif %}{% endfor %}
-        <span class="g-date"><b>{{ g.date | date: "%-m/%-d" }}</b><small>{{ g.date | date: "%Y" }}</small></span>
-        <span class="g-countdown" hidden></span>
-      </span>
-      <span class="g-body">
-        {% if g.occasion and g.occasion != "" %}<span class="tag">{{ g.occasion }}</span>{% endif %}
-        <b class="g-title">{{ g.title }}</b>
-        <span class="sub">👥 {{ g.guests }} 人　🍽️ {{ g.menu | size }} 道{% if g.location and g.location != "" %}　📍 {{ g.location }}{% endif %}</span>
-        <span class="g-dishes">{% for slug in g.menu limit: 5 %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{{ r.title }}{% unless forloop.last %}・{% endunless %}{% endif %}{% endfor %}{% if g.menu.size > 5 %}…{% endif %}</span>
-        <span class="g-go">進入聚會頁 →</span>
-      </span>
-    </a>
+    {% include gathering-card.html g=g i=forloop.index0 %}
   {%- else %}
     <p>還沒有聚會紀錄。</p>
   {%- endfor %}
@@ -64,6 +51,10 @@ tab: home
 </section>
 
 <section class="quick">
+  <a class="quick-card" href="{{ '/gatherings/' | relative_url }}">
+    <span class="q-emoji" aria-hidden="true">🎪</span>
+    <span><b>🏮 聚會入口</b><small>依年份看每一次家庭聚餐</small></span>
+  </a>
   <a class="quick-card" href="{{ '/recipes/' | relative_url }}">
     <span class="q-photos">{% for r in photos limit: 3 offset: 6 %}<img src="{{ r.image | relative_url }}" alt="" loading="lazy">{% endfor %}</span>
     <span><b>📖 瀏覽所有食譜</b><small>{{ site.recipes | size }} 道菜的做法與購買建議</small></span>
