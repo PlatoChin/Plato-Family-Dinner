@@ -1,32 +1,25 @@
 ---
 layout: default
-title: 所有聚會
+title: 聚會入口
 tab: home
 ---
 {%- comment -%}
-  入口網站：顯示每一次家庭聚會的入口。每次聚會都有自己的網頁（_gatherings/ → /gatherings/<檔名>/）。
-  「下一次聚會」與「即將到來／過去的聚會」由 assets/app.js 依瀏覽者當天日期分組。
+  首頁＝聚會入口：依年份列出每一次家庭聚餐。新增 _gatherings/ 檔案後，這裡會自動多一張卡片和連結。
+  「下一次聚會」與倒數天數由 assets/app.js 依瀏覽當天日期計算。
 {%- endcomment -%}
-{%- assign gs = site.gatherings | sort: "date" | reverse %}
-{%- assign photos = site.recipes | where_exp: "r", "r.image" %}
-
-<section class="portal-hero">
-  <div class="mosaic" aria-hidden="true">
-  {%- for r in photos limit: 6 %}<img src="{{ r.image | relative_url }}" alt="" loading="eager">{% endfor %}
-  </div>
-  <div class="mascot" aria-hidden="true">
-    <span class="bubble">開飯囉！</span>
-    <img src="{{ '/assets/cute/rice-bowl.svg' | relative_url }}" alt="" width="120" height="120">
-  </div>
-  <div class="hero-text">
-    <p class="eyebrow">Plato 家</p>
-    <h1>家庭聚會</h1>
-    <p>每一次相聚的菜單、做法與採買，都記在這裡。</p>
-    <ul class="stats">
-      <li><b>{{ site.gatherings | size }}</b><span>次聚會</span></li>
-      <li><b>{{ site.recipes | size }}</b><span>道食譜</span></li>
+<section class="entry-hero">
+  <img class="entry-mascot" src="{{ '/assets/cute/rice-bowl.svg' | relative_url }}" alt="" width="120" height="120">
+  <div>
+    <p class="entry-kicker">🏮 歡迎光臨 🏮</p>
+    <h1>Plato 家庭聚會</h1>
+    <p class="lead">每一次的家庭聚餐都在這裡，點卡片就能看那一次的菜單、做法和購物清單。</p>
+    <ul class="entry-stats">
+      <li>🍲 <b>{{ site.gatherings | size }}</b> 次聚會</li>
+      <li>📖 <b>{{ site.recipes | size }}</b> 道食譜</li>
     </ul>
   </div>
+  <img class="entry-deco d1" src="{{ '/assets/cute/shrimp.svg' | relative_url }}" alt="" width="64" height="64">
+  <img class="entry-deco d2" src="{{ '/assets/cute/egg.svg' | relative_url }}" alt="" width="64" height="64">
 </section>
 
 <section id="next" class="next" hidden>
@@ -34,29 +27,26 @@ tab: home
   <div class="next-slot"></div>
 </section>
 
-<section id="upcoming" hidden>
-  <h2>📅 即將到來</h2>
-  <div class="g-grid"></div>
-</section>
-
-<section id="past">
-  <h2>📸 <span id="past-title">所有聚會</span></h2>
-  <div class="g-grid" id="all-gatherings">
-  {%- for g in gs %}
-    {% include gathering-card.html g=g i=forloop.index0 %}
-  {%- else %}
-    <p>還沒有聚會紀錄。</p>
+<div class="entry-list">
+{%- assign gs = site.gatherings | sort: "date" | reverse %}
+{%- assign years = gs | group_by_exp: "g", "g.date | date: '%Y'" %}
+{%- assign n = 0 %}
+{%- for y in years %}
+<h2 class="year"><span class="year-badge">{{ y.name }}</span> 年 · {{ y.items | size }} 次聚會</h2>
+<div class="g-grid">
+  {%- for g in y.items %}
+  {% include gathering-card.html g=g i=n %}
+  {%- assign n = n | plus: 1 %}
   {%- endfor %}
-  </div>
-</section>
+</div>
+{%- else %}
+<p>還沒有聚會紀錄。</p>
+{%- endfor %}
+</div>
 
 <section class="quick">
-  <a class="quick-card" href="{{ '/gatherings/' | relative_url }}">
-    <span class="q-emoji" aria-hidden="true">🎪</span>
-    <span><b>🏮 聚會入口</b><small>依年份看每一次家庭聚餐</small></span>
-  </a>
   <a class="quick-card" href="{{ '/recipes/' | relative_url }}">
-    <span class="q-photos">{% for r in photos limit: 3 offset: 6 %}<img src="{{ r.image | relative_url }}" alt="" loading="lazy">{% endfor %}</span>
-    <span><b>📖 瀏覽所有食譜</b><small>{{ site.recipes | size }} 道菜的做法與購買建議</small></span>
+    <span class="q-emoji" aria-hidden="true">📖</span>
+    <span><b>瀏覽所有食譜</b><small>{{ site.recipes | size }} 道菜的做法與購買建議</small></span>
   </a>
 </section>

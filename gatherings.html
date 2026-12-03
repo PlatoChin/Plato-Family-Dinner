@@ -1,32 +1,14 @@
 ---
-layout: default
-title: 聚會入口
-tab: gatherings
+layout: null
 permalink: /gatherings/
 ---
-{%- comment -%} 聚會入口：依年份列出每一次家庭聚餐，點卡片進入該次聚會的獨立網頁。 {%- endcomment -%}
-<section class="entry-hero">
-  <img class="entry-mascot" src="{{ '/assets/cute/rice-bowl.svg' | relative_url }}" alt="" width="120" height="120">
-  <div>
-    <p class="entry-kicker">🏮 歡迎光臨 🏮</p>
-    <h1>聚會入口</h1>
-    <p class="lead">Plato 家每一次的家庭聚餐都在這裡，點卡片就能看那一次的菜單、做法和購物清單。</p>
-  </div>
-  <img class="entry-deco d1" src="{{ '/assets/cute/shrimp.svg' | relative_url }}" alt="" width="64" height="64">
-  <img class="entry-deco d2" src="{{ '/assets/cute/egg.svg' | relative_url }}" alt="" width="64" height="64">
-</section>
-
-{%- assign gs = site.gatherings | sort: "date" | reverse %}
-{%- assign years = gs | group_by_exp: "g", "g.date | date: '%Y'" %}
-{%- assign n = 0 %}
-{%- for y in years %}
-<h2 class="year"><span class="year-badge">{{ y.name }}</span> 年 · {{ y.items | size }} 次聚會</h2>
-<div class="g-grid">
-  {%- for g in y.items %}
-  {% include gathering-card.html g=g i=n %}
-  {%- assign n = n | plus: 1 %}
-  {%- endfor %}
-</div>
-{%- else %}
-<p>還沒有聚會紀錄。</p>
-{%- endfor %}
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>聚會入口｜Plato 家庭聚會</title>
+<meta http-equiv="refresh" content="0; url={{ '/' | relative_url }}">
+<link rel="canonical" href="{{ '/' | relative_url }}">
+</head>
+<body><p>聚會入口已經移到首頁：<a href="{{ '/' | relative_url }}">前往 Plato 家庭聚會</a></p></body>
+</html>

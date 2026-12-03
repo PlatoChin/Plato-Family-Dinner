@@ -15,8 +15,7 @@
 <header class="top">
   <a class="brand" href="{{ '/' | relative_url }}"><span class="logo" aria-hidden="true">🍲</span>Plato 家庭聚會</a>
   <nav class="tabs">
-    <a href="{{ '/' | relative_url }}"{% if page.tab == "home" %} aria-current="page"{% endif %}>首頁</a>
-    <a href="{{ '/gatherings/' | relative_url }}"{% if page.tab == "gatherings" or page.collection == "gatherings" %} aria-current="page"{% endif %}>聚會入口</a>
+    <a href="{{ '/' | relative_url }}"{% if page.tab == "home" or page.collection == "gatherings" %} aria-current="page"{% endif %}>聚會入口</a>
     <a href="{{ '/recipes/' | relative_url }}"{% if page.tab == "recipes" or page.collection == "recipes" %} aria-current="page"{% endif %}>食譜</a>
   </nav>
 </header>
