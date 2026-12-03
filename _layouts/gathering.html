@@ -21,9 +21,9 @@ layout: default
   {%- if r %}
 <details class="dish">
   <summary>
+    {% include dish-img.html recipe=r class="thumb" %}
     <h3><span class="tag">{{ r.category }}</span>{{ r.title }}</h3>
-    <span class="date">{{ r.time }}</span>
-    <span class="sub">{{ r.servings }} 人份 · {{ r.difficulty }}</span>
+    <span class="sub">{{ r.time }} · {{ r.servings }} 人份 · {{ r.difficulty }}</span>
   </summary>
   <div class="inner">
     <h4>材料與購買建議</h4>

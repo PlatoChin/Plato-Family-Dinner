@@ -25,3 +25,4 @@ exclude:
   - README.md
   - templates/
   - .claude/
+  - tools/

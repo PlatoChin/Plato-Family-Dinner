@@ -15,6 +15,7 @@
 |---|---|
 | `_gatherings/` | 每次聚會一個檔案，檔名 `YYYY-MM-DD-英文代稱.md` |
 | `_recipes/` | 每道菜一個檔案，檔名 `英文代稱.md`（例如 `braised-pork.md`），不同聚會共用 |
+| `assets/dishes/` | 每道菜的插圖（`tools/make_illustrations.py` 產生），檔名同食譜 |
 | `_data/stores.yml` | 購買地點分類（傳統市場、超市、網購…），購物清單依此分組 |
 | `templates/` | 新增聚會、食譜時複製用的範本 |
 | `.claude/skills/` | Claude 技能：規劃聚會、新增食譜、產生購物清單 |
@@ -73,6 +74,7 @@ tips:
 - **每次聚會都有自己的獨立網頁**：`/gatherings/<聚會檔名>/`，例如 https://platochin.github.io/Plato-Family-Dinner/gatherings/2026-12-05-saturday-dinner/ 。頁面裡有菜單（每道菜可展開看材料與做法）、準備時程、可勾選的購物清單。
 - 每道菜也有獨立網頁：`/recipes/<食譜檔名>/`；所有食譜：`/recipes/`。
 - 版型檔：`_layouts/default.html`（共同外框）、`_layouts/gathering.html`（聚會頁）、`_layouts/recipe.html`（食譜頁）、`_includes/recipe-body.html`（材料與做法）、`index.html`（首頁）、`recipes.html`、`assets/style.css`、`assets/app.js`。
+- **菜色圖片**：預設用 `assets/dishes/<食譜檔名>.svg` 插圖（自己畫的，可公開使用）。新增食譜後執行 `python3 tools/make_illustrations.py` 產生插圖；新菜色要在該檔 `dish()` 加一段畫法，否則會是空盤。有實際照片時放到 `assets/photos/`，在食譜加 `image: /assets/photos/xxx.jpg` 和 `image_credit:`。只能用自己拍的或授權允許的照片，因為網站是公開的。
 - **更新方式**：改完資料推送到 `main`，GitHub Pages 約 1–2 分鐘自動重建，不需要另外發佈。
 - 推送前可在本機 `jekyll build --baseurl ""` 檢查（沒有就先 `gem install jekyll`），輸出在 `_site/`（不提交）。
 - **repo 必須維持 public**：免費帳號的 GitHub Pages 只支援公開 repo，所以 repo 裡的資料也是公開的，不要放地址、電話等私人資訊。

@@ -1,0 +1,4 @@
+{%- comment -%} 菜色圖片：食譜有 image 欄位就用照片，否則用 assets/dishes/<檔名>.svg 插圖。 {%- endcomment -%}
+{%- assign r = include.recipe -%}
+{%- if r.image and r.image != "" -%}{%- assign src = r.image -%}{%- else -%}{%- assign src = "/assets/dishes/" | append: r.slug | append: ".svg" -%}{%- endif -%}
+<img class="{{ include.class }}" src="{{ src | relative_url }}" alt="{{ r.title }}" loading="lazy" width="400" height="260">

@@ -12,6 +12,7 @@ tab: home
   <a class="item" href="{{ g.url | relative_url }}">
     <h3>{% if g.occasion and g.occasion != "" %}<span class="tag">{{ g.occasion }}</span>{% endif %}{{ g.title }}</h3>
     <span class="date">{{ g.date | date: "%Y/%m/%d" }}</span>
+    <span class="strip">{% for slug in g.menu limit: 5 %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{% include dish-img.html recipe=r class="mini" %}{% endif %}{% endfor %}</span>
     <span class="sub">{{ g.guests }} 人 · {{ g.menu | size }} 道菜{% if g.location and g.location != "" %} · {{ g.location }}{% endif %}</span>
   </a>
 {%- else %}

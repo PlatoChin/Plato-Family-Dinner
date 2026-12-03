@@ -11,10 +11,10 @@ permalink: /recipes/
 <h2 class="cat">{{ grp.name }}</h2>
 <div class="list">
   {%- for r in grp.items %}
-  <a class="item" href="{{ r.url | relative_url }}">
+  <a class="item with-thumb" href="{{ r.url | relative_url }}">
+    {% include dish-img.html recipe=r class="thumb" %}
     <h3>{{ r.title }}</h3>
-    <span class="date">{{ r.time }}</span>
-    <span class="sub">{{ r.servings }} 人份 · {{ r.difficulty }}</span>
+    <span class="sub">{{ r.time }} · {{ r.servings }} 人份 · {{ r.difficulty }}</span>
   </a>
   {%- endfor %}
 </div>
