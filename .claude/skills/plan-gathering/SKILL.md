@@ -17,4 +17,4 @@ description: 規劃一次家庭聚會：依日期、人數、場合擬定菜單�
 5. **建立聚會檔**：複製 `templates/gathering.md` 到 `_gatherings/YYYY-MM-DD-<slug>.md`，填入 `menu`（食譜檔名）與 `prep` 準備時程（前 3 天、前 1 天、當天上午、開飯前）。
 6. **檢查購物清單**：用 `shopping-list` 技能確認份量是否依人數放大。
 7. **更新 `CLAUDE.md` 專案記憶**：記下這次學到的偏好或決定。
-8. 提交到 repo，回報 Plato 聚會頁網址：`https://platochin.github.io/Plato-Family-Dinner/gatherings/<檔名>/`。
+8. 提交到 repo，依 `CLAUDE.md`「網站」重新發佈網站，回報 Plato 聚會頁網址：`https://claude.ai/artifact/GWbyYWSJmrE6CdtLWWHiQa#g-<聚會檔名>`。

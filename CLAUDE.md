@@ -18,7 +18,7 @@
 | `_data/stores.yml` | 購買地點分類（傳統市場、超市、網購…），購物清單依此分組 |
 | `templates/` | 新增聚會、食譜時複製用的範本 |
 | `.claude/skills/` | Claude 技能：規劃聚會、新增食譜、產生購物清單 |
-| `_layouts/`、`assets/`、`index.html`、`recipes.html` | 網站版型（Jekyll / GitHub Pages） |
+| `site.html`、`_config.yml` | 網站範本：把所有資料組成一個網頁（Jekyll） |
 
 ## 資料格式
 
@@ -67,15 +67,25 @@ tips:
 
 ## 網站
 
-- 用 GitHub Pages（Jekyll）直接從 `main` 分支產生，不需要另外 build。
-- 網址：https://platochin.github.io/Plato-Family-Dinner/
-- 首頁依日期列出所有聚會；每個聚會頁有菜單、準備時程、購物清單；每道菜有自己的做法頁。
+網站是 **claude.ai 上的私人頁面**（只有 Plato 看得到），不用 GitHub Pages，因為 repo 要維持 private。
+
+- 網址：https://claude.ai/artifact/GWbyYWSJmrE6CdtLWWHiQa
+- 首頁依日期列出所有聚會；每個聚會有菜單、準備時程、可勾選的購物清單；每道菜有做法與購買建議。
+- 頁面內用 `#home`、`#recipes`、`#g-<聚會檔名>`、`#r-<食譜檔名>` 切換。
+
+### 資料改過之後，重新發佈
+
+1. 在 repo 根目錄執行 `jekyll build`（沒有就先 `gem install jekyll`），會產生 `_site/site.html`。
+2. 用 Artifact 工具發佈 `_site/site.html`，**一定要帶上面的網址當 `url`**，才會更新同一個頁面而不是另開新頁。
+   - 跨對話更新時，先用 Artifact `read` 讀一次該網址，再發佈。
+3. `_site/` 不提交到 repo（已在 `.gitignore`）。
+4. 改版面只改 `site.html`；改資料只改 `_gatherings/`、`_recipes/`、`_data/`。
 
 ## 專案記憶
 
 > 這裡記錄需要長期記住的事。學到新的就更新，過時的就刪掉。
 
-- 2026-12-03：建立 repo 第一版。`_gatherings/2026-12-21-winter-solstice.md` 是**範例聚會**，有真實聚會後可刪除或改寫。
+- 2026-12-03：建立 repo 第一版。Plato 要求 repo 改成 private（需 Plato 本人在 GitHub 設定頁操作），因此網站改用 claude.ai 私人頁面。`_gatherings/2026-12-21-winter-solstice.md` 是**範例聚會**，有真實聚會後可刪除或改寫。
 - 家人口味／忌口：（尚未記錄）
 - 常去的市場、店家：（尚未記錄）
 - 慣用廚具（例如是否有烤箱、電鍋）：（尚未記錄）
