@@ -8,7 +8,7 @@ tab: home
   「下一次聚會」與「即將到來／過去的聚會」由 assets/app.js 依瀏覽者當天日期分組。
 {%- endcomment -%}
 {%- assign gs = site.gatherings | sort: "date" | reverse %}
-{%- assign photos = site.recipes | where_exp: "r", "r.image and r.image != ''" %}
+{%- assign photos = site.recipes | where_exp: "r", "r.image" %}
 
 <section class="portal-hero">
   <div class="mosaic" aria-hidden="true">
