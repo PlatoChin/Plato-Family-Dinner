@@ -16,5 +16,5 @@ description: 新增或修改一道菜的食譜（材料、做法、建議購買�
    - `steps`：一步一句，寫清楚火候與時間。
    - `tips`：可提前準備的部分、替代食材、失敗補救。
 4. 做法以台灣家常做法為準；不確定的資訊（例如節令價格）要查證或註明是估計。
-5. **圖片**：在 `tools/make_illustrations.py` 的 `dish()` 加這道菜的畫法，執行 `python3 tools/make_illustrations.py` 產生 `assets/dishes/<slug>.svg`。Plato 提供照片時放 `assets/photos/`，設定 `image` 與 `image_credit`。
+5. **照片**：只用照片、不用插圖。照片放 `assets/photos/<slug>.jpg`，設 `image`；參考照片附 `image_credit`、`image_page`。網路只能連 GitHub 和 Google Drive，新照片請 Plato 放 Google Drive 或直接提供。
 6. 遵守 `CLAUDE.md` 專案記憶裡的忌口與口味偏好。

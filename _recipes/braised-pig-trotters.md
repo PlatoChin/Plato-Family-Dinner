@@ -4,6 +4,9 @@ category: 主菜
 servings: 10
 time: 2.5 小時
 difficulty: 中等
+image: "/assets/photos/braised-pig-trotters.jpg"
+image_credit: "Wikimedia Commons 參考照片（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:Pig_feet_ginger.jpg"
 ingredients:
   - name: 豬腳（前腳）
     amount: 2 台斤

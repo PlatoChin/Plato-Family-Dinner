@@ -4,17 +4,18 @@ title: 所有食譜
 tab: recipes
 permalink: /recipes/
 ---
-<h1>食譜</h1>
-<p class="lead">共 {{ site.recipes | size }} 道菜，依類別排列。</p>
+<section class="intro">
+  <h1>食譜</h1>
+  <p class="lead">共 {{ site.recipes | size }} 道菜，依類別排列。</p>
+</section>
 {%- assign groups = site.recipes | group_by: "category" %}
 {%- for grp in groups %}
 <h2 class="cat">{{ grp.name }}</h2>
-<div class="list">
+<div class="dish-grid">
   {%- for r in grp.items %}
-  <a class="item with-thumb" href="{{ r.url | relative_url }}">
-    {% include dish-img.html recipe=r class="thumb" %}
-    <h3>{{ r.title }}</h3>
-    <span class="sub">{{ r.time }} · {{ r.servings }} 人份 · {{ r.difficulty }}</span>
+  <a class="dish-card" href="{{ r.url | relative_url }}">
+    <span class="ph">{% include dish-img.html recipe=r class="" %}</span>
+    <span class="dc-body"><b>{{ r.title }}</b><span class="sub">{{ r.time }} · {{ r.servings }} 人份</span></span>
   </a>
   {%- endfor %}
 </div>

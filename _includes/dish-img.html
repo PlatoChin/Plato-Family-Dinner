@@ -1,4 +1,7 @@
-{%- comment -%} 菜色圖片：食譜有 image 欄位就用照片，否則用 assets/dishes/<檔名>.svg 插圖。 {%- endcomment -%}
+{%- comment -%} 菜色照片：用食譜的 image 欄位（照片放在 assets/photos/）。沒有照片時顯示「照片待補」。 {%- endcomment -%}
 {%- assign r = include.recipe -%}
-{%- if r.image and r.image != "" -%}{%- assign src = r.image -%}{%- else -%}{%- assign src = "/assets/dishes/" | append: r.slug | append: ".svg" -%}{%- endif -%}
-<img class="{{ include.class }}" src="{{ src | relative_url }}" alt="{{ r.title }}" loading="lazy" width="400" height="260">
+{%- if r.image and r.image != "" -%}
+<img class="{{ include.class }}" src="{{ r.image | relative_url }}" alt="{{ r.title }}" loading="lazy" width="960" height="640">
+{%- else -%}
+<span class="no-photo {{ include.class }}" role="img" aria-label="{{ r.title }}（照片待補）"><span>{{ r.title }}</span><small>照片待補</small></span>
+{%- endif -%}

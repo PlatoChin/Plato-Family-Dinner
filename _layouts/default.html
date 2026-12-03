@@ -13,7 +13,7 @@
 <body style="margin:0">
 <div class="wrap">
 <header class="top">
-  <a class="brand" href="{{ '/' | relative_url }}">Plato 家庭聚會</a>
+  <a class="brand" href="{{ '/' | relative_url }}"><span class="logo" aria-hidden="true">🍲</span>Plato 家庭聚會</a>
   <nav class="tabs">
     <a href="{{ '/' | relative_url }}"{% if page.tab == "home" or page.collection == "gatherings" %} aria-current="page"{% endif %}>聚會</a>
     <a href="{{ '/recipes/' | relative_url }}"{% if page.tab == "recipes" or page.collection == "recipes" %} aria-current="page"{% endif %}>食譜</a>
@@ -22,7 +22,7 @@
 <main>
 {{ content }}
 </main>
-<footer>資料來自 GitHub repo PlatoChin/Plato-Family-Dinner，網站更新時間 {{ site.time | date: "%Y/%m/%d %H:%M" }}。</footer>
+<footer><span class="logo" aria-hidden="true">🍲</span> 資料來自 GitHub repo PlatoChin/Plato-Family-Dinner，網站更新時間 {{ site.time | date: "%Y/%m/%d %H:%M" }}。</footer>
 </div>
 <script src="{{ '/assets/app.js' | relative_url }}"></script>
 </body>

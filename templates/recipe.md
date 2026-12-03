@@ -4,8 +4,9 @@ category: 主菜
 servings: 6
 time: 30 分鐘
 difficulty: 簡單
-image: ""          # 選填：實際照片路徑，例如 /assets/photos/xxx.jpg；空白就用插圖
-image_credit: ""   # 選填：照片來源或拍攝者
+image: ""          # 照片路徑，例如 /assets/photos/xxx.jpg；空白會顯示「照片待補」
+image_credit: ""   # 照片來源或拍攝者
+image_page: ""     # 照片來源網頁（選填）
 ingredients:
   - name: 食材
     amount: 份量

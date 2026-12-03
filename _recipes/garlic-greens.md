@@ -4,6 +4,9 @@ category: 蔬菜
 servings: 6
 time: 10 分鐘
 difficulty: 簡單
+image: "/assets/photos/garlic-greens.jpg"
+image_credit: "Wikimedia Commons 參考照片（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:Stir_Fried_Cabbage_and_Bacon_%E5%9F%B9%E6%A0%B9%E9%AB%98%E4%B8%BD%E8%8F%9C.jpg"
 ingredients:
   - name: 當季葉菜（冬天建議高麗菜、菠菜、大陸妹）
     amount: 1 台斤

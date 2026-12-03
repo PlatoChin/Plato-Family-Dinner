@@ -26,3 +26,5 @@ exclude:
   - templates/
   - .claude/
   - tools/
+  - _preview/
+  - _preview_build/

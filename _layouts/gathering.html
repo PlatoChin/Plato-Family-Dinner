@@ -4,40 +4,50 @@ layout: default
 {%- assign g = page -%}
 {%- assign gid = g.path | split: "/" | last | remove: ".md" -%}
 <p class="crumb"><a href="{{ '/' | relative_url }}">← 所有聚會</a></p>
-<h1>{{ g.title }}</h1>
-<ul class="meta">
-  <li>日期 <b>{{ g.date | date: "%Y/%m/%d" }}</b></li>
-  {% if g.guests %}<li>人數 <b>{{ g.guests }} 人</b></li>{% endif %}
-  {% if g.occasion and g.occasion != "" %}<li>場合 <b>{{ g.occasion }}</b></li>{% endif %}
-  {% if g.location and g.location != "" %}<li>地點 <b>{{ g.location }}</b></li>{% endif %}
-</ul>
-{% if g.notes and g.notes != "" %}<p class="note">{{ g.notes }}</p>{% endif %}
-{% assign body = content | strip %}{% if body != "" %}<div class="body">{{ content }}</div>{% endif %}
 
-<h2>菜單（{{ g.menu | size }} 道）</h2>
-<p class="hint">點菜名可以展開材料和做法。</p>
+<section class="cover">
+  <div class="collage">
+  {%- for slug in g.menu limit: 3 %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{% include dish-img.html recipe=r class="" %}{% endif %}{% endfor %}
+  </div>
+  <div class="cover-text">
+    {% if g.occasion and g.occasion != "" %}<span class="tag">{{ g.occasion }}</span>{% endif %}
+    <h1>{{ g.title }}</h1>
+    <ul class="meta">
+      <li>📅 <b>{{ g.date | date: "%Y/%m/%d" }}</b></li>
+      {% if g.guests %}<li>👥 <b>{{ g.guests }} 人</b></li>{% endif %}
+      <li>🍽️ <b>{{ g.menu | size }} 道</b></li>
+      {% if g.location and g.location != "" %}<li>📍 <b>{{ g.location }}</b></li>{% endif %}
+    </ul>
+  </div>
+</section>
+
+<nav class="jump">
+  <a href="#menu">菜單</a>
+  {% if g.prep %}<a href="#prep">準備時程</a>{% endif %}
+  <a href="#shopping">購物清單</a>
+  <a href="#recipes">做法</a>
+</nav>
+
+{% if g.notes and g.notes != "" %}<p class="note">{{ g.notes }}</p>{% endif %}
+{% assign body = content | strip %}{% if body != "" %}<div class="body prose">{{ content }}</div>{% endif %}
+
+<h2 id="menu">菜單</h2>
+<div class="dish-grid">
 {%- for slug in g.menu %}
   {%- assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}
   {%- if r %}
-<details class="dish">
-  <summary>
-    {% include dish-img.html recipe=r class="thumb" %}
-    <h3><span class="tag">{{ r.category }}</span>{{ r.title }}</h3>
-    <span class="sub">{{ r.time }} · {{ r.servings }} 人份 · {{ r.difficulty }}</span>
-  </summary>
-  <div class="inner">
-    <h4>材料與購買建議</h4>
-    {% include recipe-body.html recipe=r h="h4" %}
-    <p class="more"><a href="{{ r.url | relative_url }}">這道菜的獨立頁面 →</a></p>
-  </div>
-</details>
+  <a class="dish-card" href="#dish-{{ r.slug }}">
+    <span class="ph">{% include dish-img.html recipe=r class="" %}<span class="tag on-img">{{ r.category }}</span></span>
+    <span class="dc-body"><b>{{ r.title }}</b><span class="sub">{{ r.time }} · {{ r.difficulty }}</span></span>
+  </a>
   {%- else %}
-<div class="item missing"><h3>{{ slug }}</h3><span class="sub">還沒有這道菜的食譜</span></div>
+  <div class="dish-card missing"><span class="dc-body"><b>{{ slug }}</b><span class="sub">還沒有食譜</span></span></div>
   {%- endif %}
 {%- endfor %}
+</div>
 
 {%- if g.prep %}
-<h2>準備時程</h2>
+<h2 id="prep">準備時程</h2>
 <ol class="timeline">
 {%- for p in g.prep %}
   <li><b>{{ p.when }}</b>{{ p.task }}</li>
@@ -45,8 +55,9 @@ layout: default
 </ol>
 {%- endif %}
 
-<h2>購物清單</h2>
-<p class="hint">依購買地點整理，份量是各食譜寫的人份。勾選會記在這台裝置上。</p>
+<h2 id="shopping">購物清單（各食譜原始份量）</h2>
+<p class="hint">依購買地點整理，可勾選，勾選會記在這台裝置上。{% if body contains "已依" %}調整人數後的實際採買量請看上方說明。{% endif %}</p>
+<div class="stores">
 {%- for store in site.data.stores %}
   {%- capture rows %}{% for slug in g.menu %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{% for i in r.ingredients %}{% if i.where == store.id %}<li><label><input type="checkbox" id="chk-{{ gid }}-{{ r.slug }}-{{ forloop.index }}" data-key="{{ gid }}|{{ r.slug }}|{{ forloop.index }}"><span><b>{{ i.name }}</b> {{ i.amount }} <span class="from">・{{ r.title }}</span>{% if i.tip and i.tip != "" %}<span class="tip">{{ i.tip }}</span>{% endif %}</span></label></li>{% endif %}{% endfor %}{% endif %}{% endfor %}{% endcapture %}
   {%- assign trimmed = rows | strip %}
@@ -56,5 +67,24 @@ layout: default
   <p>{{ store.note }}</p>
   <ul class="shop">{{ rows }}</ul>
 </div>
+  {%- endif %}
+{%- endfor %}
+</div>
+
+<h2 id="recipes">每道菜的做法</h2>
+{%- for slug in g.menu %}
+  {%- assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}
+  {%- if r %}
+<article class="recipe-block" id="dish-{{ r.slug }}">
+  <figure class="big">
+    {% include dish-img.html recipe=r class="" %}
+    {% if r.image_page %}<figcaption><a href="{{ r.image_page }}" target="_blank" rel="noopener">參考照片：Wikimedia Commons（作者與授權）</a></figcaption>{% endif %}
+  </figure>
+  <h3><span class="tag">{{ r.category }}</span>{{ r.title }}</h3>
+  <ul class="meta"><li>⏱️ {{ r.time }}</li><li>👥 {{ r.servings }} 人份</li><li>📈 {{ r.difficulty }}</li></ul>
+  <h4>材料與購買建議</h4>
+  {% include recipe-body.html recipe=r h="h4" %}
+  <p class="more"><a href="#menu">↑ 回菜單</a>　<a href="{{ r.url | relative_url }}">這道菜的獨立頁面</a></p>
+</article>
   {%- endif %}
 {%- endfor %}

@@ -4,6 +4,9 @@ category: 海鮮
 servings: 10
 time: 15 分鐘
 difficulty: 簡單
+image: "/assets/photos/white-boiled-shrimp.jpg"
+image_credit: "Wikimedia Commons 參考照片（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:NCI_steamed_shrimp.jpg"
 ingredients:
   - name: 白蝦
     amount: 1.5 台斤

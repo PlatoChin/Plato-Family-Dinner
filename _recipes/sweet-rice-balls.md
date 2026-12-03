@@ -4,6 +4,9 @@ category: 點心
 servings: 10
 time: 20 分鐘
 difficulty: 簡單
+image: "/assets/photos/sweet-rice-balls.jpg"
+image_credit: "Wikimedia Commons 參考照片（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:Tangyuan.JPG"
 ingredients:
   - name: 紅白小湯圓
     amount: 2 包（約 600 g）

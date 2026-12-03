@@ -4,6 +4,9 @@ category: 點心
 servings: 10
 time: 15 分鐘
 difficulty: 簡單
+image: "/assets/photos/seasonal-fruit.jpg"
+image_credit: "Wikimedia Commons 參考照片（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:Fruit_plate_with_fresh_fruits.jpg"
 ingredients:
   - name: 柑橘（椪柑、茂谷柑）
     amount: 10 顆

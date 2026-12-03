@@ -4,6 +4,9 @@ category: 海鮮
 servings: 10
 time: 20 分鐘
 difficulty: 簡單
+image: "/assets/photos/pan-fried-salmon.jpg"
+image_credit: "Wikimedia Commons 參考照片（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:Grilled_plated_salmon_fillet.jpg"
 ingredients:
   - name: 鮭魚切片
     amount: 5 片（約 1 kg）

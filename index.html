@@ -4,16 +4,23 @@ title: 所有聚會
 tab: home
 ---
 {%- comment -%} 共同入口：依日期列出每一次家庭聚會，每次聚會都有自己的網頁（_gatherings/ → /gatherings/<檔名>/）。 {%- endcomment -%}
-<h1>家庭聚會</h1>
-<p class="lead">每一次聚會都有自己的頁面，裡面有菜單、做法、準備時程和購物清單。</p>
+<section class="intro">
+  <h1>家庭聚會</h1>
+  <p class="lead">每一次聚會都有自己的頁面：菜單、做法、準備時程和購物清單。</p>
+</section>
 {%- assign gs = site.gatherings | sort: "date" | reverse %}
-<div class="list">
+<div class="g-grid">
 {%- for g in gs %}
-  <a class="item" href="{{ g.url | relative_url }}">
-    <h3>{% if g.occasion and g.occasion != "" %}<span class="tag">{{ g.occasion }}</span>{% endif %}{{ g.title }}</h3>
-    <span class="date">{{ g.date | date: "%Y/%m/%d" }}</span>
-    <span class="strip">{% for slug in g.menu limit: 5 %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{% include dish-img.html recipe=r class="mini" %}{% endif %}{% endfor %}</span>
-    <span class="sub">{{ g.guests }} 人 · {{ g.menu | size }} 道菜{% if g.location and g.location != "" %} · {{ g.location }}{% endif %}</span>
+  {%- assign first = g.menu | first %}{% assign fr = site.recipes | where_exp: "x", "x.slug == first" | first %}
+  <a class="g-card" href="{{ g.url | relative_url }}">
+    <span class="g-cover">
+    {%- for slug in g.menu limit: 3 %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{% include dish-img.html recipe=r class="" %}{% endif %}{% endfor %}
+    </span>
+    <span class="g-body">
+      {% if g.occasion and g.occasion != "" %}<span class="tag">{{ g.occasion }}</span>{% endif %}
+      <b class="g-title">{{ g.title }}</b>
+      <span class="sub">📅 {{ g.date | date: "%Y/%m/%d" }}　👥 {{ g.guests }} 人　🍽️ {{ g.menu | size }} 道{% if g.location and g.location != "" %}　📍 {{ g.location }}{% endif %}</span>
+    </span>
   </a>
 {%- else %}
   <p>還沒有聚會紀錄。</p>

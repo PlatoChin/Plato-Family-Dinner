@@ -4,6 +4,9 @@ category: 主菜
 servings: 10
 time: 25 分鐘
 difficulty: 簡單
+image: "/assets/photos/green-beans-chicken.jpg"
+image_credit: "Wikimedia Commons 參考照片（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:Sichuan's_Spicy_Green_Beans_at_Sichuan_Restaurant,_Acton,_London_(4466367167).jpg"
 ingredients:
   - name: 去骨雞腿肉
     amount: 4 片（約 800 g）

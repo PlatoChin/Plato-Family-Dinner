@@ -4,6 +4,9 @@ category: 蔬菜
 servings: 10
 time: 15 分鐘（醃 30 分鐘）
 difficulty: 簡單
+image: "/assets/photos/cucumber-salad.jpg"
+image_credit: "Wikimedia Commons 參考照片（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:Pai_huang_gua.jpg"
 ingredients:
   - name: 小黃瓜
     amount: 5 條

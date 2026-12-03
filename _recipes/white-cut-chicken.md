@@ -4,6 +4,9 @@ category: 主菜
 servings: 8
 time: 60 分鐘（含泡冰水）
 difficulty: 中等
+image: "/assets/photos/white-cut-chicken.jpg"
+image_credit: "Wikimedia Commons 參考照片（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:White_cut_chicken_at_Xiaoshaoxing,_Shanghai_(20191113183809).jpg"
 ingredients:
   - name: 土雞（或仿土雞）
     amount: 1 隻（約 2 kg）

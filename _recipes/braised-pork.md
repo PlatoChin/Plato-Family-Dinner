@@ -4,6 +4,9 @@ category: 主菜
 servings: 6
 time: 90 分鐘
 difficulty: 中等
+image: "/assets/photos/braised-pork.jpg"
+image_credit: "Wikimedia Commons 參考照片（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:%E7%B4%85%E7%87%92%E8%82%89_Braised_pork_in_brown_sauce.jpg"
 ingredients:
   - name: 帶皮五花肉
     amount: 1 台斤（600 g）

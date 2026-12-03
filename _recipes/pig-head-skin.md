@@ -4,6 +4,9 @@ category: 主菜
 servings: 10
 time: 15 分鐘
 difficulty: 簡單
+image: "/assets/photos/pig-head-skin.jpg"
+image_credit: "Wikimedia Commons 參考照片（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:%E3%83%81%E3%83%A9%E3%82%AC%E3%83%BC_Chiraga_(skin_of_pig's_face)_(1767946416).jpg"
 ingredients:
   - name: 滷好或燙熟的豬頭皮
     amount: 1 台斤

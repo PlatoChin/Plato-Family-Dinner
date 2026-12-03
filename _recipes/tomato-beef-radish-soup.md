@@ -4,6 +4,9 @@ category: 湯品
 servings: 10
 time: 2 小時
 difficulty: 簡單
+image: "/assets/photos/tomato-beef-radish-soup.jpg"
+image_credit: "Wikimedia Commons 參考照片（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:Taiwanese_tomato_beef_noodle_soup_Taipei.jpg"
 ingredients:
   - name: 牛腱或牛肋條
     amount: 1.5 台斤（約 900 g）

@@ -4,7 +4,8 @@ layout: default
 {%- assign r = page -%}
 <p class="crumb"><a href="{{ '/recipes/' | relative_url }}">← 所有食譜</a></p>
 <h1>{{ r.title }}</h1>
-{% include dish-img.html recipe=r class="hero" %}
+<figure class="big">{% include dish-img.html recipe=r class="" %}
+{% if r.image_credit and r.image_credit != "" %}<figcaption>圖片：{% if r.image_page %}<a href="{{ r.image_page }}" target="_blank" rel="noopener">{{ r.image_credit }}</a>{% else %}{{ r.image_credit }}{% endif %}。參考照片不一定和本食譜做法完全相同。</figcaption>{% endif %}</figure>
 <ul class="meta">
   {% if r.category %}<li>類別 <b>{{ r.category }}</b></li>{% endif %}
   {% if r.servings %}<li>份量 <b>{{ r.servings }} 人份</b></li>{% endif %}
@@ -14,7 +15,6 @@ layout: default
 <h2>材料與購買建議</h2>
 {% include recipe-body.html recipe=r h="h2" %}
 {{ content }}
-{% if r.image_credit %}<p class="hint">圖片來源：{{ r.image_credit }}</p>{% endif %}
 <h2>出現在這些聚會</h2>
 <ul>
 {%- assign gs = site.gatherings | sort: "date" | reverse %}

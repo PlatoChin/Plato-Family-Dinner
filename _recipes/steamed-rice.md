@@ -4,6 +4,9 @@ category: 主食
 servings: 10
 time: 50 分鐘
 difficulty: 簡單
+image: "/assets/photos/steamed-rice.jpg"
+image_credit: "Wikimedia Commons 參考照片（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:Steamed_rice_in_bowl_01.jpg"
 ingredients:
   - name: 白米
     amount: 5 杯（電鍋量米杯）

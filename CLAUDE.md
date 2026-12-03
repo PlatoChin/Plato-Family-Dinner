@@ -4,6 +4,7 @@
 
 ## 基本規則
 
+- 更新網站**不需要再等 Plato 確認**，改好就直接 commit 並推送（2026-12-03 Plato 改口；之前曾要求先預覽）。需要時仍可用 `tools/make_preview.py` 做 claude.ai 私人預覽頁 https://claude.ai/artifact/GWbyYWSJmrE6CdtLWWHiQa 。
 - **所有資料都獨立放在這個 repo 裡**，不放到其他地方。包括專案記憶（本檔）和技能（`.claude/skills/`）。
 - 新學到、之後還會用到的事（家人口味、忌口、常去的市場、過去的決定），寫進本檔的「專案記憶」段落，不要只記在對話裡。
 - 一律使用**繁體中文**（台灣用語）回覆與撰寫內容。
@@ -15,7 +16,7 @@
 |---|---|
 | `_gatherings/` | 每次聚會一個檔案，檔名 `YYYY-MM-DD-英文代稱.md` |
 | `_recipes/` | 每道菜一個檔案，檔名 `英文代稱.md`（例如 `braised-pork.md`），不同聚會共用 |
-| `assets/dishes/` | 每道菜的插圖（`tools/make_illustrations.py` 產生），檔名同食譜 |
+| `assets/photos/` | 每道菜的照片，檔名同食譜 |
 | `_data/stores.yml` | 購買地點分類（傳統市場、超市、網購…），購物清單依此分組 |
 | `templates/` | 新增聚會、食譜時複製用的範本 |
 | `.claude/skills/` | Claude 技能：規劃聚會、新增食譜、產生購物清單 |
@@ -74,7 +75,7 @@ tips:
 - **每次聚會都有自己的獨立網頁**：`/gatherings/<聚會檔名>/`，例如 https://platochin.github.io/Plato-Family-Dinner/gatherings/2026-12-05-saturday-dinner/ 。頁面裡有菜單（每道菜可展開看材料與做法）、準備時程、可勾選的購物清單。
 - 每道菜也有獨立網頁：`/recipes/<食譜檔名>/`；所有食譜：`/recipes/`。
 - 版型檔：`_layouts/default.html`（共同外框）、`_layouts/gathering.html`（聚會頁）、`_layouts/recipe.html`（食譜頁）、`_includes/recipe-body.html`（材料與做法）、`index.html`（首頁）、`recipes.html`、`assets/style.css`、`assets/app.js`。
-- **菜色圖片**：預設用 `assets/dishes/<食譜檔名>.svg` 插圖（自己畫的，可公開使用）。新增食譜後執行 `python3 tools/make_illustrations.py` 產生插圖；新菜色要在該檔 `dish()` 加一段畫法，否則會是空盤。有實際照片時放到 `assets/photos/`，在食譜加 `image: /assets/photos/xxx.jpg` 和 `image_credit:`。只能用自己拍的或授權允許的照片，因為網站是公開的。
+- **菜色照片**：Plato 要求**只用照片、不用插圖**。照片放 `assets/photos/<食譜檔名>.jpg`，食譜設 `image: "/assets/photos/<檔名>.jpg"`；參考照片要附 `image_credit` 和 `image_page`（來源頁，顯示作者與授權）。沒有照片時網站顯示「照片待補」。網站是公開的，只能用自己拍的或授權允許的照片。
 - **更新方式**：改完資料推送到 `main`，GitHub Pages 約 1–2 分鐘自動重建，不需要另外發佈。
 - 推送前可在本機 `jekyll build --baseurl ""` 檢查（沒有就先 `gem install jekyll`），輸出在 `_site/`（不提交）。
 - **repo 必須維持 public**：免費帳號的 GitHub Pages 只支援公開 repo，所以 repo 裡的資料也是公開的，不要放地址、電話等私人資訊。
@@ -88,4 +89,5 @@ tips:
 - `_gatherings/2026-12-21-winter-solstice.md` 是**範例聚會**，有真實聚會後可刪除或改寫。
 - 家人口味／忌口：（尚未記錄）
 - 常去的市場、店家：（尚未記錄）
-- 慣用廚具（例如是否有烤箱、電鍋）：（尚未記錄）
+- 網路存取：Plato 指定只能連 GitHub 和 Google Drive（2026-12-03），其他網站都不連。新照片請 Plato 放 Google Drive 或直接傳。
+- 慣用廚具：家裡有烤箱、微波爐（2026-12-03 Plato 確認）。

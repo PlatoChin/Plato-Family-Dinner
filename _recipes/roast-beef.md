@@ -4,6 +4,9 @@ category: 主菜
 servings: 10
 time: 1.5 小時（含靜置）
 difficulty: 中等
+image: "/assets/photos/roast-beef.jpg"
+image_credit: "Wikimedia Commons 參考照片（作者與授權見檔案頁）"
+image_page: "https://commons.wikimedia.org/wiki/File:Roast_beef.jpg"
 ingredients:
   - name: 牛肋眼或板腱整塊
     amount: 1.2 kg
