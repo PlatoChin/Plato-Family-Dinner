@@ -3,6 +3,7 @@ description: 每次家庭聚會的菜單、做法與採買建議
 lang: zh-Hant-TW
 baseurl: "/Plato-Family-Dinner"
 url: "https://platochin.github.io"
+future: true   # 顯示未來日期的聚會（規劃中的聚會）
 
 collections:
   gatherings:
