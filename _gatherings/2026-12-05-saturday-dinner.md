@@ -17,7 +17,7 @@ menu:
   - tomato-beef-radish-soup
   - steamed-rice
   - seasonal-fruit
-notes: Plato 原本規劃的 5 道：豬頭皮、白蘿蔔番茄牛肉湯、豬腳、四季豆炒雞腿肉、煎鮭魚。之後 Plato 再加蝦仁煎蛋和烤牛肉。Claude 建議加上蒜炒高麗菜、涼拌小黃瓜、鹽水白灼蝦、白飯和當季水果。
+notes: ""
 prep:
   - when: 週四（12/3）
     task: 打電話或到市場跟肉攤預訂豬腳 2 台斤（請老闆去毛剁塊），週五取貨。
