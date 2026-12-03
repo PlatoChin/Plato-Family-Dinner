@@ -78,6 +78,8 @@ tips:
 - **菜色照片**：Plato 要求**只用照片、不用插圖**。照片放 `assets/photos/<食譜檔名>.jpg`，食譜設 `image: "/assets/photos/<檔名>.jpg"`；參考照片要附 `image_credit` 和 `image_page`（來源頁，顯示作者與授權）。沒有照片時網站顯示「照片待補」。網站是公開的，只能用自己拍的或授權允許的照片。
 - **更新方式**：改完資料推送到 `main`，GitHub Pages 約 1–2 分鐘自動重建，不需要另外發佈。
 - 推送前可在本機 `jekyll build --baseurl ""` 檢查（沒有就先 `gem install jekyll`），輸出在 `_site/`（不提交）。
+- GitHub Pages 用的是 **Jekyll 3.10**（本機是 4.x）：Liquid 寫法要相容，例如 `where_exp` 裡不能用 `and`。推送後到 Actions 確認「pages build and deployment」成功。
+- 首頁是入口網站：照片封面、下一次聚會（倒數天數）、即將到來／過去的聚會，分組由 `assets/app.js` 依瀏覽當天日期計算。
 - **repo 必須維持 public**：免費帳號的 GitHub Pages 只支援公開 repo，所以 repo 裡的資料也是公開的，不要放地址、電話等私人資訊。
 
 ## 專案記憶
