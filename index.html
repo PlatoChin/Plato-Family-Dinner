@@ -1,19 +1,20 @@
 ---
-layout: null
+layout: default
+title: 所有聚會
+tab: home
 ---
-{%- comment -%}
-  公開網站（GitHub Pages）的首頁。內容在 _includes/app.html，改版面請改那個檔案。
-  頁面用 #home、#recipes、#g-<聚會檔名>、#r-<食譜檔名> 切換。
-{%- endcomment -%}
-<!doctype html>
-<html lang="zh-Hant-TW">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plato 家庭聚會</title>
-<meta name="description" content="Plato 家每次聚會的菜單、做法與採買建議">
-</head>
-<body style="margin:0">
-{% include app.html %}
-</body>
-</html>
+{%- comment -%} 共同入口：依日期列出每一次家庭聚會，每次聚會都有自己的網頁（_gatherings/ → /gatherings/<檔名>/）。 {%- endcomment -%}
+<h1>家庭聚會</h1>
+<p class="lead">每一次聚會都有自己的頁面，裡面有菜單、做法、準備時程和購物清單。</p>
+{%- assign gs = site.gatherings | sort: "date" | reverse %}
+<div class="list">
+{%- for g in gs %}
+  <a class="item" href="{{ g.url | relative_url }}">
+    <h3>{% if g.occasion and g.occasion != "" %}<span class="tag">{{ g.occasion }}</span>{% endif %}{{ g.title }}</h3>
+    <span class="date">{{ g.date | date: "%Y/%m/%d" }}</span>
+    <span class="sub">{{ g.guests }} 人 · {{ g.menu | size }} 道菜{% if g.location and g.location != "" %} · {{ g.location }}{% endif %}</span>
+  </a>
+{%- else %}
+  <p>還沒有聚會紀錄。</p>
+{%- endfor %}
+</div>

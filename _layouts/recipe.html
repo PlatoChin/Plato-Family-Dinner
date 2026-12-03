@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{%- assign r = page -%}
+<p class="crumb"><a href="{{ '/recipes/' | relative_url }}">← 所有食譜</a></p>
+<h1>{{ r.title }}</h1>
+<ul class="meta">
+  {% if r.category %}<li>類別 <b>{{ r.category }}</b></li>{% endif %}
+  {% if r.servings %}<li>份量 <b>{{ r.servings }} 人份</b></li>{% endif %}
+  {% if r.time %}<li>時間 <b>{{ r.time }}</b></li>{% endif %}
+  {% if r.difficulty %}<li>難度 <b>{{ r.difficulty }}</b></li>{% endif %}
+</ul>
+<h2>材料與購買建議</h2>
+{% include recipe-body.html recipe=r h="h2" %}
+{{ content }}
+<h2>出現在這些聚會</h2>
+<ul>
+{%- assign gs = site.gatherings | sort: "date" | reverse %}
+{%- for g in gs %}{% if g.menu contains r.slug %}
+  <li><a href="{{ g.url | relative_url }}">{{ g.title }}</a>（{{ g.date | date: "%Y/%m/%d" }}）</li>{% endif %}
+{%- endfor %}
+</ul>

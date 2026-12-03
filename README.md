@@ -10,6 +10,6 @@
 - `.claude/skills/`：Claude 技能（規劃聚會、新增食譜、購物清單）
 - `templates/`：新增資料用的範本
 
-- `index.html`、`_includes/app.html`：網站版型（GitHub Pages 自動產生）
+- `_layouts/`、`index.html`：網站版型；每次聚會都有自己的網頁 `/gatherings/<檔名>/`
 
 新增聚會：複製 `templates/gathering.md` 到 `_gatherings/YYYY-MM-DD-名稱.md` 填寫，推送後網站會自動更新。

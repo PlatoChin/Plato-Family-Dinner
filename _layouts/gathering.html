@@ -1,0 +1,60 @@
+---
+layout: default
+---
+{%- assign g = page -%}
+{%- assign gid = g.path | split: "/" | last | remove: ".md" -%}
+<p class="crumb"><a href="{{ '/' | relative_url }}">← 所有聚會</a></p>
+<h1>{{ g.title }}</h1>
+<ul class="meta">
+  <li>日期 <b>{{ g.date | date: "%Y/%m/%d" }}</b></li>
+  {% if g.guests %}<li>人數 <b>{{ g.guests }} 人</b></li>{% endif %}
+  {% if g.occasion and g.occasion != "" %}<li>場合 <b>{{ g.occasion }}</b></li>{% endif %}
+  {% if g.location and g.location != "" %}<li>地點 <b>{{ g.location }}</b></li>{% endif %}
+</ul>
+{% if g.notes and g.notes != "" %}<p class="note">{{ g.notes }}</p>{% endif %}
+{% assign body = content | strip %}{% if body != "" %}<div class="body">{{ content }}</div>{% endif %}
+
+<h2>菜單（{{ g.menu | size }} 道）</h2>
+<p class="hint">點菜名可以展開材料和做法。</p>
+{%- for slug in g.menu %}
+  {%- assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}
+  {%- if r %}
+<details class="dish">
+  <summary>
+    <h3><span class="tag">{{ r.category }}</span>{{ r.title }}</h3>
+    <span class="date">{{ r.time }}</span>
+    <span class="sub">{{ r.servings }} 人份 · {{ r.difficulty }}</span>
+  </summary>
+  <div class="inner">
+    <h4>材料與購買建議</h4>
+    {% include recipe-body.html recipe=r h="h4" %}
+    <p class="more"><a href="{{ r.url | relative_url }}">這道菜的獨立頁面 →</a></p>
+  </div>
+</details>
+  {%- else %}
+<div class="item missing"><h3>{{ slug }}</h3><span class="sub">還沒有這道菜的食譜</span></div>
+  {%- endif %}
+{%- endfor %}
+
+{%- if g.prep %}
+<h2>準備時程</h2>
+<ol class="timeline">
+{%- for p in g.prep %}
+  <li><b>{{ p.when }}</b>{{ p.task }}</li>
+{%- endfor %}
+</ol>
+{%- endif %}
+
+<h2>購物清單</h2>
+<p class="hint">依購買地點整理，份量是各食譜寫的人份。勾選會記在這台裝置上。</p>
+{%- for store in site.data.stores %}
+  {%- capture rows %}{% for slug in g.menu %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{% for i in r.ingredients %}{% if i.where == store.id %}<li><label><input type="checkbox" id="chk-{{ gid }}-{{ r.slug }}-{{ forloop.index }}" data-key="{{ gid }}|{{ r.slug }}|{{ forloop.index }}"><span><b>{{ i.name }}</b> {{ i.amount }} <span class="from">・{{ r.title }}</span>{% if i.tip and i.tip != "" %}<span class="tip">{{ i.tip }}</span>{% endif %}</span></label></li>{% endif %}{% endfor %}{% endif %}{% endfor %}{% endcapture %}
+  {%- assign trimmed = rows | strip %}
+  {%- if trimmed != "" %}
+<div class="store">
+  <h3>{{ store.name }}</h3>
+  <p>{{ store.note }}</p>
+  <ul class="shop">{{ rows }}</ul>
+</div>
+  {%- endif %}
+{%- endfor %}

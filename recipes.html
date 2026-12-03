@@ -1,0 +1,21 @@
+---
+layout: default
+title: 所有食譜
+tab: recipes
+permalink: /recipes/
+---
+<h1>食譜</h1>
+<p class="lead">共 {{ site.recipes | size }} 道菜，依類別排列。</p>
+{%- assign groups = site.recipes | group_by: "category" %}
+{%- for grp in groups %}
+<h2 class="cat">{{ grp.name }}</h2>
+<div class="list">
+  {%- for r in grp.items %}
+  <a class="item" href="{{ r.url | relative_url }}">
+    <h3>{{ r.title }}</h3>
+    <span class="date">{{ r.time }}</span>
+    <span class="sub">{{ r.servings }} 人份 · {{ r.difficulty }}</span>
+  </a>
+  {%- endfor %}
+</div>
+{%- endfor %}

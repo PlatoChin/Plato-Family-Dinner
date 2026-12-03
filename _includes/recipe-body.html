@@ -1,0 +1,24 @@
+{%- assign r = include.recipe -%}
+<div class="table-wrap">
+<table class="ing">
+  <thead><tr><th>材料</th><th>份量</th><th>去哪買</th></tr></thead>
+  <tbody>
+  {%- for i in r.ingredients %}
+    {%- assign store = site.data.stores | where: "id", i.where | first %}
+    <tr>
+      <td><b>{{ i.name }}</b>{% if i.tip and i.tip != "" %}<span class="tip">{{ i.tip }}</span>{% endif %}</td>
+      <td class="amt">{{ i.amount }}</td>
+      <td class="where">{% if store %}{{ store.name }}{% else %}{{ i.where }}{% endif %}</td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>
+<{{ include.h }}>做法</{{ include.h }}>
+<ol class="steps">
+{%- for s in r.steps %}<li>{{ s }}</li>{% endfor %}
+</ol>
+{%- if r.tips %}
+<{{ include.h }}>小技巧</{{ include.h }}>
+<ul>{% for t in r.tips %}<li>{{ t }}</li>{% endfor %}</ul>
+{%- endif %}

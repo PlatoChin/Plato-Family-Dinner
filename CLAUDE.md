@@ -18,7 +18,7 @@
 | `_data/stores.yml` | 購買地點分類（傳統市場、超市、網購…），購物清單依此分組 |
 | `templates/` | 新增聚會、食譜時複製用的範本 |
 | `.claude/skills/` | Claude 技能：規劃聚會、新增食譜、產生購物清單 |
-| `index.html`、`_includes/app.html`、`_config.yml` | 公開網站（GitHub Pages / Jekyll）：把所有資料組成一個網頁 |
+| `_layouts/`、`_includes/`、`assets/`、`index.html`、`recipes.html`、`_config.yml` | 公開網站（GitHub Pages / Jekyll）：首頁＋每次聚會獨立網頁＋食譜頁 |
 
 ## 資料格式
 
@@ -69,12 +69,12 @@ tips:
 
 網站是 **GitHub Pages 公開網站**，家人都能瀏覽，不放在 claude.ai。
 
-- 網址：https://platochin.github.io/Plato-Family-Dinner/
-- 首頁依日期列出所有聚會；每個聚會有菜單、準備時程、可勾選的購物清單；每道菜有做法與購買建議。
-- 頁面內用 `#home`、`#recipes`、`#g-<聚會檔名>`、`#r-<食譜檔名>` 切換，例如 `…/Plato-Family-Dinner/#g-2026-12-05-saturday-dinner`。
+- 共同入口（首頁）：https://platochin.github.io/Plato-Family-Dinner/ ，依日期列出每一次聚會。
+- **每次聚會都有自己的獨立網頁**：`/gatherings/<聚會檔名>/`，例如 https://platochin.github.io/Plato-Family-Dinner/gatherings/2026-12-05-saturday-dinner/ 。頁面裡有菜單（每道菜可展開看材料與做法）、準備時程、可勾選的購物清單。
+- 每道菜也有獨立網頁：`/recipes/<食譜檔名>/`；所有食譜：`/recipes/`。
+- 版型檔：`_layouts/default.html`（共同外框）、`_layouts/gathering.html`（聚會頁）、`_layouts/recipe.html`（食譜頁）、`_includes/recipe-body.html`（材料與做法）、`index.html`（首頁）、`recipes.html`、`assets/style.css`、`assets/app.js`。
 - **更新方式**：改完資料推送到 `main`，GitHub Pages 約 1–2 分鐘自動重建，不需要另外發佈。
-- 推送前可在本機 `jekyll build` 檢查（沒有就先 `gem install jekyll`），輸出在 `_site/`（不提交）。
-- 改版面改 `_includes/app.html`；改資料只改 `_gatherings/`、`_recipes/`、`_data/`。
+- 推送前可在本機 `jekyll build --baseurl ""` 檢查（沒有就先 `gem install jekyll`），輸出在 `_site/`（不提交）。
 - **repo 必須維持 public**：免費帳號的 GitHub Pages 只支援公開 repo，所以 repo 裡的資料也是公開的，不要放地址、電話等私人資訊。
 
 ## 專案記憶
