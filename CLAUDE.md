@@ -92,5 +92,5 @@ tips:
 - `_gatherings/2026-12-21-winter-solstice.md` 是**範例聚會**，有真實聚會後可刪除或改寫。
 - 家人口味／忌口：（尚未記錄）
 - 常去的市場、店家：（尚未記錄）
-- 網路存取：Plato 指定只能連 GitHub 和 Google Drive（2026-12-03），其他網站都不連。新照片請 Plato 放 Google Drive 或直接傳。
+- 網路存取：Plato 指定只能連 GitHub 和 Google Drive（2026-12-03）；同日 Plato 同意再開放 Wikimedia Commons（commons.wikimedia.org、upload.wikimedia.org）找菜色照片。其他網站（包括 Facebook）都不連，Plato 傳影片連結時請直接問菜名與做法。
 - 慣用廚具：家裡有烤箱、微波爐（2026-12-03 Plato 確認）。
