@@ -4,6 +4,9 @@ category: 海鮮
 servings: 12
 time: 25 分鐘（不含退冰）
 difficulty: 簡單
+image: "/assets/photos/blanched-shrimp-five-flavor.jpg"
+image_credit: "Wikimedia Commons 參考照片：BrokenSphere，CC BY-SA 3.0"
+image_page: "https://commons.wikimedia.org/wiki/File:2_servings_of_cocktail_shrimp_with_dipping_sauce.JPG"
 ingredients:
   - name: 大蝦仁（冷凍）
     amount: 1.2 kg（約 2 台斤）

@@ -5,8 +5,8 @@ servings: 12
 time: 25 分鐘
 difficulty: 簡單
 image: "/assets/photos/shrimp-omelette.jpg"
-image_credit: "Wikimedia Commons 參考照片：蝦（作者與授權見檔案頁）"
-image_page: "https://commons.wikimedia.org/wiki/File:NCI_steamed_shrimp.jpg"
+image_credit: "Wikimedia Commons 參考照片：Lionel Allorge，CC BY-SA 3.0"
+image_page: "https://commons.wikimedia.org/wiki/File:Omelette_aux_crevettes_au_restaurant_le_Mandarin_%C3%A0_Palaiseau_le_23_mai_2017_-_1.jpg"
 ingredients:
   - name: 蝦仁
     amount: 360 g

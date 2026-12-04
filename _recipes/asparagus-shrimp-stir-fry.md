@@ -4,9 +4,9 @@ category: 海鮮
 servings: 12
 time: 25 分鐘（不含退冰）
 difficulty: 簡單
-image: ""          # 照片待補
-image_credit: ""
-image_page: ""
+image: "/assets/photos/asparagus-shrimp-stir-fry.jpg"
+image_credit: "Wikimedia Commons 參考照片：Takeaway，CC BY-SA 3.0"
+image_page: "https://commons.wikimedia.org/wiki/File:Nor_mai_farang_phat_kung.jpg"
 ingredients:
   - name: 大蝦仁（冷凍）
     amount: 600 g（約 1 台斤）
