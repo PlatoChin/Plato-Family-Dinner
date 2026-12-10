@@ -262,3 +262,11 @@ h2.year::before { display: none; }
 .next .g-card.featured .tape { width: 120px; margin-left: -60px; }
 /* 倒數徽章移到照片左下，避免和右上角的貼紙重疊 */
 .g-card.cute .g-countdown { top: auto; right: auto; bottom: 12px; left: 12px; }
+/* 聚會照片：封面只放一張照片時佔滿；照片牆 */
+.g-cover.has-photo, .collage.has-photo { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.g-cover.has-photo img, .collage.has-photo img { grid-row: auto; object-position: center 35%; }
+.g-cover.has-photo img ~ img, .collage.has-photo img ~ img { display: none; }
+.photo-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 14px; }
+.photo-wall figure { margin: 0; background: var(--paper); border-radius: 16px; padding: 10px; box-shadow: var(--shadow); }
+.photo-wall img { width: 100%; height: auto; border-radius: 10px; display: block; }
+.photo-wall figcaption { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 6px; }

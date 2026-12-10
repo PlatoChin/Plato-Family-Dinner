@@ -4,7 +4,8 @@
 {%- assign sticker = site.data.occasions[g.occasion] | default: site.data.occasions.default -%}
 <a class="g-card cute tone-{{ tone }}" href="{{ g.url | relative_url }}" data-date="{{ g.date | date: '%Y-%m-%d' }}">
   <span class="tape" aria-hidden="true"></span>
-  <span class="g-cover">
+  <span class="g-cover{% if g.photos and g.photos.size > 0 %} has-photo{% endif %}">
+  {%- if g.photos and g.photos.size > 0 %}<img src="{{ g.photos[0].src | relative_url }}" alt="{{ g.title }}" loading="lazy">{% endif %}
   {%- for slug in g.menu limit: 3 %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{% include dish-img.html recipe=r class="" %}{% endif %}{% endfor %}
     <span class="g-date"><b>{{ g.date | date: "%-m/%-d" }}</b><small>{{ g.date | date: "%Y" }}</small></span>
     <span class="g-countdown" hidden></span>
@@ -13,7 +14,7 @@
   <span class="g-body">
     {% if g.occasion and g.occasion != "" %}<span class="tag">{{ g.occasion }}</span>{% endif %}
     <b class="g-title">{{ g.title }}</b>
-    <span class="sub">👥 {{ g.guests }} 人　🍽️ {{ g.menu | size }} 道{% if g.location and g.location != "" %}　📍 {{ g.location }}{% endif %}</span>
+    <span class="sub">👥 {{ g.guests }} 人{% if g.menu.size > 0 %}　🍽️ {{ g.menu | size }} 道{% endif %}{% if g.photos.size > 0 %}　📸 {{ g.photos | size }} 張照片{% endif %}{% if g.location and g.location != "" %}　📍 {{ g.location }}{% endif %}</span>
     <span class="g-dishes">{% for slug in g.menu limit: 5 %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{{ r.title }}{% unless forloop.last %}・{% endunless %}{% endif %}{% endfor %}{% if g.menu.size > 5 %}…{% endif %}</span>
     <span class="g-go">進入聚會頁 →</span>
   </span>
