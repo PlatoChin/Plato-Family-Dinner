@@ -17,6 +17,9 @@ menu:
   - steamed-rice
   - seasonal-fruit
 notes: ""
+photos:
+  - src: "/assets/gatherings/2026-12-05-saturday-dinner-1.jpg"
+    caption: 12/5 聚會合照（也一起慶生 🎂）
 prep:
   - when: 週四（12/3）
     task: 打電話或到市場跟肉攤預訂豬腳 2 台斤（請老闆去毛剁塊），週五取貨。
