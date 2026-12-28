@@ -97,5 +97,5 @@ tips:
 - 家人口味／忌口：（尚未記錄）
 - 常去的市場、店家：（尚未記錄）
 - 網路存取：Plato 指定只能連 GitHub 和 Google Drive（2026-12-03）；同日 Plato 同意再開放 Wikimedia Commons（commons.wikimedia.org、upload.wikimedia.org）找菜色照片。其他網站（包括 Facebook）都不連，Plato 傳影片連結時請直接問菜名與做法。
-- 2026-12-10：Plato 把家人合照（有慶生蛋糕）放上網站，屬於 12/5 週六聚餐（Plato 更正，原本誤建成 12/10 慶生頁，已刪除）。2026-12-28 另一張五人慶生合照 Plato 忘了日期，放在不寫日期的 `_gatherings/birthday-party.md`。聚會照片會公開，放之前提醒一次。
+- 2026-12-10：Plato 把家人合照（有慶生蛋糕）放上網站，屬於 12/5 週六聚餐（Plato 更正，原本誤建成 12/10 慶生頁，已刪除）。2026-12-28 另一張五人慶生合照 Plato 忘了日期，是在沖繩拍的，放在不寫日期的 `_gatherings/okinawa-birthday.md`（沖繩慶生聚會）。聚會照片會公開，放之前提醒一次。
 - 慣用廚具：家裡有烤箱、微波爐（2026-12-03 Plato 確認）。
