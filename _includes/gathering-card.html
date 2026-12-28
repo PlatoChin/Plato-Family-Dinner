@@ -2,12 +2,12 @@
 {%- assign g = include.g -%}
 {%- assign tone = include.i | modulo: 4 -%}
 {%- assign sticker = site.data.occasions[g.occasion] | default: site.data.occasions.default -%}
-<a class="g-card cute tone-{{ tone }}" href="{{ g.url | relative_url }}" data-date="{{ g.date | date: '%Y-%m-%d' }}">
+<a class="g-card cute tone-{{ tone }}" href="{{ g.url | relative_url }}"{% unless g.undated %} data-date="{{ g.date | date: '%Y-%m-%d' }}"{% endunless %}>
   <span class="tape" aria-hidden="true"></span>
   <span class="g-cover{% if g.photos and g.photos.size > 0 %} has-photo{% endif %}">
   {%- if g.photos and g.photos.size > 0 %}<img src="{{ g.photos[0].src | relative_url }}" alt="{{ g.title }}" loading="lazy">{% endif %}
   {%- for slug in g.menu limit: 3 %}{% assign r = site.recipes | where_exp: "x", "x.slug == slug" | first %}{% if r %}{% include dish-img.html recipe=r class="" %}{% endif %}{% endfor %}
-    <span class="g-date"><b>{{ g.date | date: "%-m/%-d" }}</b><small>{{ g.date | date: "%Y" }}</small></span>
+    {% unless g.undated %}<span class="g-date"><b>{{ g.date | date: "%-m/%-d" }}</b><small>{{ g.date | date: "%Y" }}</small></span>{% endunless %}
     <span class="g-countdown" hidden></span>
   </span>
   <span class="sticker" aria-hidden="true">{{ sticker }}</span>

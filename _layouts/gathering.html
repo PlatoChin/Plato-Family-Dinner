@@ -14,7 +14,7 @@ layout: default
     {% if g.occasion and g.occasion != "" %}<span class="tag">{{ g.occasion }}</span>{% endif %}
     <h1>{{ g.title }}</h1>
     <ul class="meta">
-      <li>📅 <b>{{ g.date | date: "%Y/%m/%d" }}</b></li>
+      {% unless g.undated %}<li>📅 <b>{{ g.date | date: "%Y/%m/%d" }}</b></li>{% endunless %}
       {% if g.guests %}<li>👥 <b>{{ g.guests }} 人</b></li>{% endif %}
       {% if g.menu.size > 0 %}<li>🍽️ <b>{{ g.menu | size }} 道</b></li>{% endif %}
       {% if g.location and g.location != "" %}<li>📍 <b>{{ g.location }}</b></li>{% endif %}

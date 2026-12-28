@@ -28,7 +28,8 @@ tab: home
 </section>
 
 <div class="entry-list">
-{%- assign gs = site.gatherings | sort: "date" | reverse %}
+{%- assign gs = site.gatherings | where_exp: "g", "g.undated != true" | sort: "date" | reverse %}
+{%- assign undated = site.gatherings | where_exp: "g", "g.undated == true" %}
 {%- assign years = gs | group_by_exp: "g", "g.date | date: '%Y'" %}
 {%- assign n = 0 %}
 {%- for y in years %}
@@ -42,6 +43,15 @@ tab: home
 {%- else %}
 <p>還沒有聚會紀錄。</p>
 {%- endfor %}
+{%- if undated.size > 0 %}
+<h2 class="year"><span class="year-badge">📷</span> 日期不詳 · {{ undated | size }} 次聚會</h2>
+<div class="g-grid">
+  {%- for g in undated %}
+  {% include gathering-card.html g=g i=n %}
+  {%- assign n = n | plus: 1 %}
+  {%- endfor %}
+</div>
+{%- endif %}
 </div>
 
 <section class="quick">
