@@ -5,7 +5,7 @@
 ## 基本規則
 
 - 更新網站**不需要再等 Plato 確認**，改好就直接 commit 並推送（2026-12-03 Plato 改口；之前曾要求先預覽）。需要時仍可用 `tools/make_preview.py` 做 claude.ai 私人預覽頁 https://claude.ai/artifact/GWbyYWSJmrE6CdtLWWHiQa 。
-- **所有資料都獨立放在這個 repo 裡**，不放到其他地方。包括專案記憶（本檔）和技能（`.claude/skills/`）。
+- **所有資料都獨立放在這個 repo 裡**，不放到其他地方，包括專案記憶（本檔）。例外是技能：`plan-gathering`、`add-recipe`、`shopping-list` 放在 [SKILL_REPO](https://github.com/PlatoChin/SKILL_REPO) 的 `.claude/skills/`，要修改請改那邊（2026-12-29 Plato 要求移過去）。
 - 新學到、之後還會用到的事（家人口味、忌口、常去的市場、過去的決定），寫進本檔的「專案記憶」段落，不要只記在對話裡。
 - 一律使用**繁體中文**（台灣用語）回覆與撰寫內容。
 - 份量以「人份」計，重量用公克／台斤，容量用毫升／杯／大匙／小匙。
@@ -20,7 +20,6 @@
 | `assets/cute/` | 網站的可愛裝飾圖（飯碗吉祥物、小蝦、荷包蛋），只用於裝飾，菜色一律用照片 |
 | `_data/stores.yml` | 購買地點分類（傳統市場、超市、網購…），購物清單依此分組 |
 | `templates/` | 新增聚會、食譜時複製用的範本 |
-| `.claude/skills/` | Claude 技能：規劃聚會、新增食譜、產生購物清單 |
 | `_layouts/`、`_includes/`、`assets/`、`index.html`、`recipes.html`、`_config.yml` | 公開網站（GitHub Pages / Jekyll）：首頁＋每次聚會獨立網頁＋食譜頁 |
 
 ## 資料格式

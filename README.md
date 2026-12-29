@@ -7,7 +7,7 @@
 - `_gatherings/`：每次聚會（菜單、人數、準備時程）
 - `_recipes/`：食譜（材料、做法、去哪買）
 - `CLAUDE.md`：給 Claude 的專案說明與記憶
-- `.claude/skills/`：Claude 技能（規劃聚會、新增食譜、購物清單）
+- Claude 技能（規劃聚會、新增食譜、購物清單）放在 [SKILL_REPO](https://github.com/PlatoChin/SKILL_REPO)
 - `templates/`：新增資料用的範本
 
 - `_layouts/`、`index.html`：網站版型；每次聚會都有自己的網頁 `/gatherings/<檔名>/`
